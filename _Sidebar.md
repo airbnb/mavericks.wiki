@@ -12,5 +12,6 @@
 * [Persistence](https://github.com/airbnb/MvRx/wiki/Home#persistence)
 * [Debug Checks](https://github.com/airbnb/MvRx/wiki/Home#debug-checks)
 ### MvRx at Airbnb
+* [MvRxFragments](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxfragments-registering-and-creating-a-fragment)
 * [MvRxFragment](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxfragment)
 * [MvRxViewModel](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxviewmodel)
