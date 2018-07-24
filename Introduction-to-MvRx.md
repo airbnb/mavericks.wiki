@@ -7,6 +7,10 @@ MvRx is built on top of the following technologies and concepts:
 * React (conceptually)
 * [Epoxy](https://github.com/airbnb/epoxy) (optional but recommended)
 
+## **Note to the community**
+MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has become the default way we write Android code at Airbnb. Given that, we will be developing and maintaining MvRx primarily to support our own needs. MvRx has been extremely effective for us so we are excited to share it with the community but for any feature requests, we will need to consider its potential applications at Airbnb, maintenance overhead, and product roadmap.
+
+
 # Core Concepts
 
 ## View
