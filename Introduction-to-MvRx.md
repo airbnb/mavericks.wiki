@@ -7,7 +7,7 @@ MvRx is built on top of the following technologies and concepts:
 * React (conceptually)
 * [Epoxy](https://github.com/airbnb/epoxy) (optional but recommended)
 
-# Core Principles
+# Core Concepts
 
 ## View
 A `MvRxView` is what the users sees and interacts with. It is free of business logic like network requests. `MvRxView` is a simple interface. It's main function is `invalidate()` which signals that state has changed and the view should update. At Airbnb, we implement `MvRxView` in a `Fragment`. We strongly recommend going this route because MvRx simplifies many of the frustrations around Fragments and Google is starting to invest in and build more libraries around them.
