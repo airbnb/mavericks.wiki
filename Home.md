@@ -60,10 +60,8 @@ Conceptually, this is extremely similar to React's [setState](https://reactjs.or
 All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. However, if you need to pass some default state such as an id, you can create a secondary constructor that takes a parcelable args class. MvRx will look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class.
 
 #### Immutability
-MvRxState is forced to be immutable.
-##### Lists
-Use + to append a new value to a list and return a new one like this:
-setState { copy(yourList = yourList + foo) }
+MvRxState is forced to be immutable. State should be mutated with Kotlin data class `copy`. [Extensions can be created on List and Map](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) to make dealing with immutable lists and maps easier.
+setState { copy(yourList = yourList + it()) }
 ##### Maps
 Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
 `setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }`
