@@ -14,11 +14,26 @@ A `MvRxView` is what the users sees and interacts with. It is free of business l
 
 Views should be considered ephemeral. `invalidate()` will be called any time state changes. As a result, you should use something like [epoxy](https://github.com/airbnb/epoxy) or optimize your view's setters to no-op if the same data is set again.
 
+#### Accessing State
+State can be accessed with `val (state) = withState(viewModel)`. If you have multiple viewModels, you can synchronously get all state with `val (state1, state2) = withState(viewModel1, viewModel2)`. This syntax using [Kotlin destructuring](https://kotlinlang.org/docs/reference/multi-declarations.html).
+
+#### ViewModel Scope
+ViewModels can either be scoped to a `Fragment` or an `Activity`. A `Fragment` and `Activity` each contain a map of `String` keys to `ViewModel` instances. By default, the key is derived from the class name but you can override it. In general, if your state is only applicable to the current screen, scope it to the `Fragment`. However, if data is shared across multiple screens, scope it to the `Activity`.
+
+#### Creating and Subscribing to a ViewModel
+MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
+* `fragmentViewModel`: Create a new or fetch an existing ViewModel scoped to this `Fragment`.
+* `activityViewModel`: Create a new or fetch an existing ViewModel scoped to this Activity. This is useful for sharing data across multiple screens.
+* `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
+
 ## ViewModel\<S\>
 A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). As a result, it extends its functionality such as being retained across configuration changes and it can be scoped to either a `Fragment` or an `Activity`. The most important difference is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class. Views can call functions on it and observer its state. 
 
 #### ViewModel Lifecycle
 Unlike Fragments/Views which get recreated on events like rotation or returning from the back stack, a ViewModel is tied to the "logical lifeycle" of a Fragment or Activity. It uses [retained fragments](https://developer.android.com/reference/android/support/v4/app/Fragment.html#setRetainInstance(boolean)) under the hood so that you get the exact same instance back. As a result, you never have to save instance state (except for persistence) or deal with the complex Android lifecycle.
+
+#### Accessing State
+State can be accessed with `val (state) = withState()`. State could be a simple property but it was chosen to be this way to be consistent with how state is accessed in `MvRxView`.
 
 #### Updating State
 ViewModels are the only object that can modify state. To do so, they can call `setState`.
@@ -33,15 +48,6 @@ However, with Kotlin [receiver types](https://kotlinlang.org/docs/reference/lamb
 setState { copy(asyncValue = it) }
 ```
 Conceptually, this is extremely similar to React's [setState](https://reactjs.org/docs/react-component.html#setstate) function including the fact that it isn't run synchronously (see the section on threading).
-
-#### ViewModel Scope
-ViewModels can either be scoped to a `Fragment` or an `Activity`. A `Fragment` and `Activity` each contain a map of `String` keys to `ViewModel` instances. By default, the key is derived from the class name but you can override it. In general, if your state is only applicable to the current screen, scope it to the `Fragment`. However, if data is shared across multiple screens, scope it to the `Activity`.
-
-#### Creating and Subscribing
-MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
-* `fragmentViewModel`: Create a new or fetch an existing ViewModel scoped to this `Fragment`.
-* `activityViewModel`: Create a new or fetch an existing ViewModel scoped to this Activity. This is useful for sharing data across multiple screens.
-* `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
 
 ## State
 `MvRxState` is an immutable Kotlin data class. `MvRxViewModels` are generic on a state class and have a single state object that they control. State can only be modified inside of a `MvRxViewModel` but can be observed by anybody.
@@ -113,7 +119,7 @@ MvRx abstracts away most of the challenges of multi-threading. However, it is im
 #### Accessing state
 You should only access state once at the beginning of `invalidate()`. `invalidate()` gets called on the main thread but state may be updated in the background. As a result, you should store the current state in a `val` in the beginning of `invalidate()`. In addition, `withState()` is overloaded with Kotlin [destructuring](https://kotlinlang.org/docs/reference/multi-declarations.html) to allow you to access state from multiple ViewModels simultaneously like `val (state1, state2) = withState(viewModel1, viewModel2)`.
 
-### setState
+#### setState
 When you call `setState`, your reducer is passed on a background queue. It is not accessed synchronously and there may be other state updates in the queue that will get executed. As a result, it is extremely important that you use the current state (`this` inside of your reducer)` to create your new state rather than using a copy saved from outside your reducer.
 In other words, **your reducer should be a pure function**.
 For example:
@@ -163,8 +169,8 @@ MvRx runs a number of additional checks in debug to ensure correct usage. These 
 * State types are not one of: ArrayList, SparseArray, LongSparseArray, SparseArrayCompat, ArrayMap, and HashMap.
 * State class visibility is public so it can be created and restored.
 
-# Integrating MvRx into your project
-**TODO**
+# **TODO**
+* Integrating MvRx into your project
+* Pagination
+* Subscribing to part of state
 
-# Pagination
-**TODO**
