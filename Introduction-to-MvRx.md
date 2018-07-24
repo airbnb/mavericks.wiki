@@ -153,7 +153,7 @@ In MvRx things should have as few side effects as possible and views should be a
 # MvRx + Epoxy
 At Airbnb, nearly every screen is a RecyclerView + Epoxy. Every view is built as an [EpoxyModel](https://github.com/airbnb/epoxy/wiki/Epoxy-Models), even if there is only one instance of it on screen. This pairs extremely well with MvRx. Our default MvRxView/Fragment has a RecyclerView and EpoxyController included by default and just calls `requestModelBuild()`. As a result, MvRx consumers implement `buildModels()` instead of `invalidate()` and Epoxy diffing ensures that the only things that render are those that changed.
 
-# Persistance
+# Persistence
 In Android, there are two major cases in which persistence must be considered:
 
 ### Configuration Changes / Back Stack
