@@ -62,7 +62,7 @@ Call `showFragment` to have a fragment slide in from the right or `showModal` to
 You shouldn't need to use any actual Fragment lifecycles. However, if you need to do any initialization, override `initView`. At that point, the view will have been created and the `Fragment` will be attached to an `Activity`.
 
 #### Wiring up a failure PopTart
-To have a retry-able and swipe-able `PopTart` appear for the failure of a network request do:
+To have a retry-able and swipe-able `PopTart` appear for the failure of a network request, add this to `initView`:
 ```kotlin
 registerFailurePoptart(viewModel1, AnnotatedDemoState::listing, viewModel1::fetchListing())
 ```
