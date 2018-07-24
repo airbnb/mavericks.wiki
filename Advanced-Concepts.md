@@ -37,4 +37,7 @@ init {
 }
 ```
 
+### Logging State Changes
+You can log all state changes to logcat with `logStateChanges`
+
 # MvRxView
