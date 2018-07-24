@@ -182,8 +182,3 @@ MvRx runs a number of additional checks in debug to ensure correct usage. These 
 * All state properties are immutable `vals` not `vars`.
 * State types are not one of: ArrayList, SparseArray, LongSparseArray, SparseArrayCompat, ArrayMap, and HashMap.
 * State class visibility is public so it can be created and restored.
-
-# **TODO**
-* Integrating MvRx into your project
-* Pagination
-* Subscribing to part of state
