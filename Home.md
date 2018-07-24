@@ -1,1 +1,179 @@
-Welcome to the MvRx wiki!
+MvRx is a product framework for Airbnb designed to make creating Android apps easy and fun. Contrary to most MVP, MVC MVVM, MVI, Clean, Hexagonal, or whateveryoumaycallit framework which are academically sound but impractical, MvRx is designed for writing products first and foremost.
+
+MvRx is built on top of the following technologies and concepts:
+* Kotlin
+* Android Architecture Components
+* RxJava
+* React (conceptually)
+* [Epoxy](https://github.com/airbnb/epoxy) (optional but recommended)
+
+## **Note to the community**
+MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has become the default way we write Android code at Airbnb. Given that, we will be developing and maintaining MvRx primarily to support our own needs. MvRx has been extremely effective for us so we are excited to share it with the community but for any feature requests, we will need to consider its potential applications at Airbnb, maintenance overhead, and product roadmap.
+
+
+# Core Concepts
+
+## View
+A `MvRxView` is what the users sees and interacts with. It is free of business logic like network requests. `MvRxView` is a simple interface. It's main function is `invalidate()` which signals that state has changed and the view should update. At Airbnb, we implement `MvRxView` in a `Fragment`. We strongly recommend going this route because MvRx simplifies many of the frustrations around Fragments and Google is starting to invest in and build more libraries around them.
+
+Views should be considered ephemeral. `invalidate()` will be called any time state changes. As a result, you should use something like [epoxy](https://github.com/airbnb/epoxy) or optimize your view's setters to no-op if the same data is set again.
+
+#### Accessing State
+State can be accessed with `val (state) = withState(viewModel)`. If you have multiple viewModels, you can synchronously get all state with `val (state1, state2) = withState(viewModel1, viewModel2)`. This syntax using [Kotlin destructuring](https://kotlinlang.org/docs/reference/multi-declarations.html).
+
+#### ViewModel Scope
+ViewModels can either be scoped to a `Fragment` or an `Activity`. A `Fragment` and `Activity` each contain a map of `String` keys to `ViewModel` instances. By default, the key is derived from the class name but you can override it. In general, if your state is only applicable to the current screen, scope it to the `Fragment`. However, if data is shared across multiple screens, scope it to the `Activity`.
+
+#### Creating and Subscribing to a ViewModel
+MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
+* `fragmentViewModel`: Create a new or fetch an existing ViewModel scoped to this `Fragment`.
+* `activityViewModel`: Create a new or fetch an existing ViewModel scoped to this Activity. This is useful for sharing data across multiple screens.
+* `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
+
+## ViewModel\<S\>
+A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). As a result, it extends its functionality such as being retained across configuration changes and it can be scoped to either a `Fragment` or an `Activity`. The most important difference is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class. Views can call functions on it and observer its state. 
+
+#### ViewModel Lifecycle
+Unlike Fragments/Views which get recreated on events like rotation or returning from the back stack, a ViewModel is tied to the "logical lifeycle" of a Fragment or Activity. It uses [retained fragments](https://developer.android.com/reference/android/support/v4/app/Fragment.html#setRetainInstance(boolean)) under the hood so that you get the exact same instance back. As a result, you never have to save instance state (except for persistence) or deal with the complex Android lifecycle.
+
+#### Accessing State
+State can be accessed with `val (state) = withState()`. State could be a simple property but it was chosen to be this way to be consistent with how state is accessed in `MvRxView`.
+
+#### Updating State
+ViewModels are the only object that can modify state. To do so, they can call `setState`.
+If the API were verbose, it would look like:
+```kotlin
+setState { currentState, asyncValue ->
+    return currentState.copy(asyncValue = asyncValue)
+}
+```
+However, with Kotlin [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver) and some syntactic sugar, it looks like this in practice:
+```kotlin
+setState { copy(asyncValue = it) }
+```
+Conceptually, this is extremely similar to React's [setState](https://reactjs.org/docs/react-component.html#setstate) function including the fact that it isn't run synchronously (see the section on threading).
+
+## State
+`MvRxState` is an immutable Kotlin data class. `MvRxViewModels` are generic on a state class and have a single state object that they control. State can only be modified inside of a `MvRxViewModel` but can be observed by anybody.
+
+#### Initial State
+All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. However, if you need to pass some default state such as an id, you can create a secondary constructor that takes a parcelable args class. MvRx will look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class.
+
+# Secondary Concepts
+## Async\<T\>
+MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a sealed class with four states:
+* Uninitialized
+* Loading
+* Success
+* Fail
+
+You can directly call an Async object and it will return either the value if it is `Success` or null otherwise thanks to Kotlin's [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke).
+`MvRxViewModel` ships with the following type extension: `Observable<T>.execute(reducer: S.(Async<V>) -> S)`.
+This looks simple but its implications are powerful. When you call `execute` on an observable, it will subscribe it, immediately emit `Loading` and then will emit `Success` or `Fail` for `onNext` and `onError` events on the observable stream.
+For each event it emits, it will call the `reducer` which takes the current state and returns an updated state.
+At Airbnb, our network requests are observables so we can call execute them directly without having to worry about separate success and failure handlers as demonstrated in the example below.
+
+# Simple Example
+```kotlin
+data class MyState(val listing: Async<Listing> = Uninitialized) : MvRxState
+
+class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>() {
+    init {
+        fetchListing()
+    }
+
+    private fun fetchListing() {
+        // This handles loading, success, and failure states.
+        ListingRequest.forId(1234).execute { copy(listing = it) }
+    }
+}
+
+class MyFragment : MvRxFragment() {
+    private val viewModel by fragmentViewModel(MyViewModel::class)
+
+    override fun EpoxyController.buildModels() {
+        val (state) = withState(viewModel)
+        val listing = state.listing()
+        if (listing == null) {
+            loaderRow("loading")
+            return
+        }
+        
+        header {
+            id("marquee")
+            title(listing.title)
+        }
+        
+        basicRow {
+            id("first_name")
+            title(listing.host.firstName)
+        }
+        // Put the rest of your epoxy models here...
+    }
+}
+```
+This sort example fires a network request, handles loading states, displays the results, and handles rotation and other configuration changes. The listing response could also be shared with other screens in a flow by replacing `fragmentViewModel` with `activityViewModel`.
+
+This example also leverages [Epoxy](https://github.com/airbnb/epoxy) with its excellent [Kotlin integration](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin) (see below).
+
+# Threading in MvRx
+One challenging aspect of Android is that everything happens on the main thread by default. Interacting with views must be there but many other things such as business logic are only there because it is too much work to do so otherwise. One of the core tenants of MvRx is that it is thread-safe. Everything non-view related in MvRx can and does run on background threads.
+MvRx abstracts away most of the challenges of multi-threading. However, it is important to be aware of this when using MvRx. Some of its implications are:
+
+#### Accessing state
+You should only access state once at the beginning of `invalidate()`. `invalidate()` gets called on the main thread but state may be updated in the background. As a result, you should store the current state in a `val` in the beginning of `invalidate()`. In addition, `withState()` is overloaded with Kotlin [destructuring](https://kotlinlang.org/docs/reference/multi-declarations.html) to allow you to access state from multiple ViewModels simultaneously like `val (state1, state2) = withState(viewModel1, viewModel2)`.
+
+#### setState
+When you call `setState`, your reducer is passed on a background queue. It is not accessed synchronously and there may be other state updates in the queue that will get executed. As a result, it is extremely important that you use the current state (`this` inside of your reducer)` to create your new state rather than using a copy saved from outside your reducer.
+In other words, **your reducer should be a pure function**.
+For example:
+**DO**
+```kotlin
+fun toggleChecked() {
+    setState { copy(toggled = !toggled) }
+}
+```
+**DO NOT**
+```kotlin
+fun toggleChecked() {
+    val (state) = withState()
+    setState { copy(toggled = !state.toggled) }
+}
+```
+In debug, MvRx will run your reducer twice to ensure that it returns the same state both times. For more information, read the [prerequisite concepts](https://redux.js.org/recipes/structuring-reducers/prerequisite-concepts) for Redux reducers. The same concepts apply.
+
+# MvRx for React Engineers
+Conceptually, MvRx will feel very familiar for those who are used to React.
+
+| React        | MvRx           |
+| ------------- |-------------|
+| `ReactComponent#render()`      | `MvRxView#invalidate()` |
+| `ReactComponent#state`      | `MvRxState`      |
+| `ReactComponent#setState()` | `MvRxViewModel#setState()`      |
+| [React reconciliation](https://reactjs.org/docs/reconciliation.html) | [Epoxy diffing](https://github.com/airbnb/epoxy/wiki/Diffing) |
+
+In MvRx things should have as few side effects as possible and views should be a "pure function" of the state of its ViewModels.
+
+# MvRx + Epoxy
+At Airbnb, nearly every screen is a RecyclerView + Epoxy. Every view is built as an [EpoxyModel](https://github.com/airbnb/epoxy/wiki/Epoxy-Models), even if there is only one instance of it on screen. This pairs extremely well with MvRx. Our default MvRxView/Fragment has a RecyclerView and EpoxyController included by default and just calls `requestModelBuild()`. As a result, MvRx consumers implement `buildModels()` instead of `invalidate()` and Epoxy diffing ensures that the only things that render are those that changed.
+
+# Persistence
+In Android, there are two major cases in which persistence must be considered:
+
+### Configuration Changes / Back Stack
+Traditionally, you would use `savedInstanceState` to save important information. However, with MvRx, you will get the exact same instance of your ViewModel back so you have everything you need to re-render the view. Generally, screens won't need to implement `savedInstanceState` with MvRx.
+
+### Restoration in a New Process
+Sometimes, Android will kill your process to save memory and restore your app in a new process with just `savedInstanceState`. In this case, Google recommends saving just enough data such as ids so that you can re-fetch what you need. When you return to your app, MvRx will attempt to recreate all ViewModels that existed in the original process. In most cases, the initial state created from default state or fragment arguments (see above) is enough. However, if you would like to persist individual pieces in state, you may annotate properties in your state class with `@PersistState`. Note that these properties must be `Parcelable` or `Serializable` and may not be Async objects because persisting and restoring `loading` states would lead to a broken user experience.
+
+# Debug Checks
+MvRx runs a number of additional checks in debug to ensure correct usage. These checks include:
+* Running all state reducers twice and ensuring that the resulting state is the same. This ensures that reducers are pure. To understand this better, read the [Redux prerequisite concepts](https://redux.js.org/recipes/structuring-reducers/prerequisite-concepts).
+* All state properties are immutable `vals` not `vars`.
+* State types are not one of: ArrayList, SparseArray, LongSparseArray, SparseArrayCompat, ArrayMap, and HashMap.
+* State class visibility is public so it can be created and restored.
+
+# **TODO**
+* Integrating MvRx into your project
+* Pagination
+* Subscribing to part of state
