@@ -88,3 +88,8 @@ Swipe down from the middle of the toolbar and it will toggle the MvRx debug view
 The Airbnb specific `BaseMvRxViewModel`:
 * Adds `execute` extension functions for `AirRequest`.
 * Uses a default `SingleFireRequestExecutor` from the `BaseGraph` with which all requests can be executed.
+
+### MvRxLauncher
+If you annotate `create()` functions in `MvRxFragments` with `@Launchable`, then it will be accessible via the MvRxLauncher which can be accessed by long pressing the app icon and launching its shortcut.
+
+If your Fragment has arguments, annotate functions in its `companion object` with `@MockArgs` and it will use those in the launcher instead. You can create multiple `@MockArgs` and give them names. Their function name will show up in the launcher.
