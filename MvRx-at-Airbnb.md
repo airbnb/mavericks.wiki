@@ -1,12 +1,34 @@
 **Non-Airbnb engineers**: this page serves as a reference for what MvRx looks like us. Feel free to pick and choose parts that are applicable for you.
 **Airbnb employees**: this page contains documentation for the Airbnb-specific APIs added on top of MvRx.
 
+### Activies
+You don't need to create your own `Activity` with MvRx. There is a default `MvRxActivity` that you can use.
+
+### MvRxFragments (registering and creating a Fragment)
+Add your Fragment to `MvRxFragments` like this:
+```
+object YourFeature : Fragments("com.airbnb.android.yourfeature") {
+    fun yourFragment() = create(".YourFragment")
+    fun yourFragmentWithArgs() = create<YourArgs>(".YourArgsFragment")
+}
+```
+The create function returns a factory with a `newInstance()`, `newIntent`, and `startActivity` helpers. If `create` has a generic type, each of the helper functions will take type-safe args.
+
+MvRx will concatenate the prefix passed to `Fragments` with the suffix passed to `create()` and will create it with reflection. This enables you launch features from any module without having to add a hard dependency on it.
+
 ### MvRxFragment
+
+#### Default Layout
 MvRxFragment includes a default layout with:
 * An `AirRecyclerView` hooked up to a default `EpoxyController`.
 * An `AirToolbar`.
 * A footer
 * A CoordinatorLayout configured for PopTarts/Snackbars.
+These can be accessed in a child fragment with the `recyclerView`, `toolbar` and `footerContainer` properties.
+
+#### Custom Layout
+If you want to use a custom layout, override the `layout()` function and return your own. If you use `R.id.toolbar`, `R.id.recycler_view`, and `R.id.footer_container`, MvRxFragment will wire them up as if you used the default layout so it can save you that overhead.
+The properties mentioned above will also be wired up. There are optional versions of the properties prefixed with `optional`.
 
 #### Setting your EpoxyModels.
 Override `buildModels()` in your Fragment. It will get called every time the state for any of your ViewModels changes.
@@ -20,6 +42,22 @@ override fun EpoxyController.buildFooter() = fixedActionFooter {
 }
 ```
 
+#### Fragment Args
+You can access Fragment args with a delegate like this:
+```kotlin
+private val args by arg<YourArgs>()
+```
+If you created the Fragment with `MvRxFragments` then the args will be properly wired up for this automatically.
+
+#### Setting a custom menu
+Override `toolbarMenuRes` with your menu resource. Then you just have to override `onOptionsItemSelected`.
+
+#### Light Toolbar
+Override `lightForegroundToolbar` and return true.
+
+#### Navigating to another Fragment
+Call `showFragment` to have a fragment slide in from the right or `showModal` to have it slide up from the bottom. If you use `showModal`
+
 #### Initialization
 You shouldn't need to use any actual Fragment lifecycles. However, if you need to do any initialization, override `initView`. At that point, the view will have been created and the `Fragment` will be attached to an `Activity`.
 
@@ -29,7 +67,22 @@ To have a retry-able and swipe-able `PopTart` appear for the failure of a networ
 registerFailurePoptart(viewModel1, AnnotatedDemoState::listing, viewModel1::fetchListing())
 ```
 
-## TTI
+#### TTI
+MvRx includes a simple way to track TTI on a page. Override `isInteractive` and return the appropriate `TTIState` for the current state. A `PerformanceLogger` will automatically start in `onCreate` and will log appropriately the first time `isInteractive` returns `INTERACTIVE`, `FAILED`, or `CANCELLED`.
+To make logging easier, there is a helper function that takes a vararg `Async` state properties and returns the appropriate TTI state.
+Use it like this:
+```kotlin
+override fun isInteractive(): TTIState {
+    val (state) = withState(viewModel)
+    return mergeAsyncProperties(state.asyncProp1, state.asyncProp2)
+}
+```
+
+#### onBackPressed
+Handling the back button normally requires setting a listener on `AirActivity`. As a convenience, MvRx does this automatically. You should think twice before using this but it is there if you need it.
+
+#### MvRx Debug View
+Swipe down from the middle of the toolbar and it will toggle the MvRx debug view. It will flash and increment every time the view is invalidated as well as show the TTI time if it was overridden.
 
 ### MvRxViewModel
 The Airbnb specific `BaseMvRxViewModel`:
