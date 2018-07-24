@@ -66,9 +66,9 @@ Use + to append a new value to a list and return a new one like this:
 setState { copy(yourList = yourList + foo) }
 ##### Maps
 Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
-setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }
+`setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }`
 or
-setState { copy(yourMap = yourMap.delete(“a”, “b”)) }
+`setState { copy(yourMap = yourMap.delete(“a”, “b”)) }`
 
 
 # Secondary Concepts
