@@ -59,6 +59,18 @@ Conceptually, this is extremely similar to React's [setState](https://reactjs.or
 #### Initial State
 All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. However, if you need to pass some default state such as an id, you can create a secondary constructor that takes a parcelable args class. MvRx will look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class.
 
+#### Immutability
+MvRxState is forced to be immutable.
+##### Lists
+Use + to append a new value to a list and return a new one like this:
+setState { copy(yourList = yourList + foo) }
+##### Maps
+Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
+setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }
+or
+setState { copy(yourMap = yourMap.delete(“a”, “b”)) }
+
+
 # Secondary Concepts
 ## Async\<T\>
 MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a sealed class with four states:
