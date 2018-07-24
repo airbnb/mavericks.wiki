@@ -1,5 +1,8 @@
 # MvRxViewModel
 
+### Adding Dependencies
+MvRx supports adding dependencies via constructor injection. To leverage this, create a `companion object` in your ViewModel and have it implement ` MvRxViewModelFactory<YourState>`. That will force you to implement a `create` function. It will pass in the `FragmentActivity` that hosts the fragment. You should use that, if needed, to get or create your dagger/DI component and inject what you need. **DO NOT** pass a reference of your activity to your ViewModel. It will leak your Activity. Pass the application context if you must.
+
 ### Subscribing to state manually.
 There may be times in which you want to subscribe to state changes outside of it simply calling `invalidate()` on your view. From within your viewModel, you can simply call `subscribe { ... }` From outside, you must pass in a `LifecycleOwner`. The Airbnb MvRxFragment adds [this extension](https://gist.github.com/gpeal/fcb2cd8ec42895c029b0ceb56e4f6a76) which makes subscribe automatically pass itself in.
 
