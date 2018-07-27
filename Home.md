@@ -1,4 +1,4 @@
-MvRx is a product framework for Airbnb designed to make creating Android apps easy and fun. Contrary to most MVP, MVC MVVM, MVI, Clean, Hexagonal, or whateveryoumaycallit framework which are academically sound but impractical, MvRx is designed for writing products first and foremost.
+MvRx is a product framework for Airbnb designed to make creating Android apps easy and fun. Many MVP, MVC MVVM, MVI, Clean, Hexagonal, or whateveryoumaycallit frameworks are academically sound but can be impractical. MvRx is designed for writing products first and foremost.
 
 MvRx is built on top of the following technologies and concepts:
 * Kotlin
