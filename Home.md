@@ -136,6 +136,7 @@ You should only access state once at the beginning of `invalidate()`. `invalidat
 #### setState
 When you call `setState`, your reducer is passed on a background queue. It is not accessed synchronously and there may be other state updates in the queue that will get executed. As a result, it is extremely important that you use the current state (`this` inside of your reducer)` to create your new state rather than using a copy saved from outside your reducer.
 React has [exactly the same concept](https://medium.com/@wereHamster/beware-react-setstate-is-asynchronous-ce87ef1a9cf3).
+
 In other words, **your reducer should be a pure function**.
 For example:
 **DO**
