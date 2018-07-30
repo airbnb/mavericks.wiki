@@ -93,6 +93,15 @@ MvRx makes dealing with async requests like fetching from a network, database, o
 * Fail
 
 You can directly call an Async object and it will return either the value if it is `Success` or null otherwise thanks to Kotlin's [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke).
+For example:
+```kotlin
+var foo = Loading()
+println(foo()) // null
+foo = Success<Int>(5)
+println(foo()) // 5
+foo = Fail(IllegalStateException("bar"))
+println(foo()) // null
+```
 
 `MvRxViewModel` ships with the following type extension: `Observable<T>.execute(reducer: S.(Async<V>) -> S)`.
 This looks simple but its implications are powerful. When you call `execute` on an observable, it will subscribe to it, immediately emit `Loading`, and then will emit `Success` or `Fail` for `onNext` and `onError` events on the observable stream.
