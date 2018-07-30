@@ -79,7 +79,6 @@ or
 `setState { copy(yourMap = yourMap.delete(“a”, “b”)) }`
 
 
-# Secondary Concepts
 ## Async\<T\>
 MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a sealed class with four states:
 * Uninitialized
