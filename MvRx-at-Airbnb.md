@@ -2,7 +2,7 @@
 **Airbnb employees**: this page contains documentation for the Airbnb-specific APIs added on top of MvRx.
 
 ### Activies
-You don't need to create your own `Activity` with MvRx. There is a default `MvRxActivity` that you can use.
+You don't need to create your own `Activity` with MvRx. When you register your Fragment in `MvRxFragments` (detailed below), the factory it returns includes a `newInstance`, `newIntent`, and `startActivity` function.
 
 ### MvRxFragments (registering and creating a Fragment)
 Add your Fragment to `MvRxFragments` like this:
@@ -43,11 +43,15 @@ override fun EpoxyController.buildFooter() = fixedActionFooter {
 ```
 
 #### Fragment Args
-You can access Fragment args with a delegate like this:
+With MvRx, you never have to manually set your arguments bundle or create arguments keys. Instead, you should create a single `@Parcelize` Kotlin data class to hold the args for your Fragment.
+Then:
+1) Use the generic `create<A>(...)` function in `MvRxFragments`. When you use the generic for, the `newInstance`, `newIntent`, and `startActivity` functions will require you to pass in your args in a type-safe manner.
+2) Give any state class used by a ViewModel in your fragment a secondary constructor that takes your args class. It will automatically be used to create the initial state for your ViewModel.
+3) If possible, your args should only be used for creating the initial state (see #2). However, if you do need to access them in your Fragment, you may do so with the `arg` delegate:
 ```kotlin
 private val args by arg<YourArgs>()
 ```
-If you created the Fragment with `MvRxFragments` then the args will be properly wired up for this automatically.
+
 
 #### Setting a custom menu
 Override `toolbarMenuRes` with your menu resource. Then you just have to override `onOptionsItemSelected`.
