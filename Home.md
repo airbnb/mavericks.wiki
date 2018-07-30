@@ -161,9 +161,9 @@ class MyFragment : MvRxFragment() {
     }
 }
 ```
-This sort example fires a network request, handles loading states, displays the results, and handles rotation and other configuration changes. The listing response could also be shared with other screens in a flow by replacing `fragmentViewModel` with `activityViewModel`.
+This simple example fires a network request, handles loading states, displays the results, and handles rotation and other configuration changes. The listing response could also be shared with other screens in a flow by replacing `fragmentViewModel` with `activityViewModel`.
 
-This example also leverages [Epoxy](https://github.com/airbnb/epoxy) with its excellent [Kotlin integration](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin) (see below).
+This example is what MvRx looks like at Airbnb and leverages [Epoxy](https://github.com/airbnb/epoxy) with its excellent [Kotlin integration](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin) ([MvRx + Epoxy](https://github.com/airbnb/MvRx/wiki#mvrx--epoxy)).
 
 # Threading in MvRx
 One challenging aspect of Android is that everything happens on the main thread by default. Interacting with views must be there but many other things such as business logic are only there because it is too much work to do so otherwise. One of the core tenants of MvRx is that it is thread-safe. Everything non-view related in MvRx can and does run on background threads.
