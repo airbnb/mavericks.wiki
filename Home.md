@@ -38,7 +38,7 @@ This lifecycle diagram clearly illustrates how ViewModels simplify lifecycles on
 ![ViewModel lifecycle](https://cdn-images-1.medium.com/max/522/1*3Kr2-5HE0TLZ4eqq8UQCkQ.png)
 
 
-The most important difference is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class. Views can call functions on it and observer its state. 
+The main difference between Google ViewModels and MvRx ViewModels is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class rather than using `LiveData`. Views can only call functions on it and observe its state. 
 
 #### ViewModel Lifecycle
 Unlike Fragments/Views which get recreated on events like rotation or returning from the back stack, a ViewModel is tied to the "logical lifeycle" of a Fragment or Activity. It uses [retained fragments](https://developer.android.com/reference/android/support/v4/app/Fragment.html#setRetainInstance(boolean)) under the hood so that you get the exact same instance back. As a result, you never have to save instance state (except for persistence) or deal with the complex Android lifecycle.
