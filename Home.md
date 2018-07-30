@@ -33,7 +33,12 @@ MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
 * `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
 
 ## ViewModel\<S\>
-A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). As a result, it extends its functionality such as being retained across configuration changes and it can be scoped to either a `Fragment` or an `Activity`. The most important difference is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class. Views can call functions on it and observer its state. 
+A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). ViewModels make Android development dramatically simpler because they are tied to the "logical lifecycle" of your screen rather than the "view lifecycle". While Fragments, Views, and Activities get recreated on configuration changes, ViewModels do not. MvRx uses Kotlin delegates to either create a new ViewModel or return the existing instance that was already created.
+This lifecycle diagram clearly illustrates how ViewModels simplify lifecycles on Android:
+![ViewModel lifecycle](https://cdn-images-1.medium.com/max/522/1*3Kr2-5HE0TLZ4eqq8UQCkQ.png)
+
+
+The most important difference is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class. Views can call functions on it and observer its state. 
 
 #### ViewModel Lifecycle
 Unlike Fragments/Views which get recreated on events like rotation or returning from the back stack, a ViewModel is tied to the "logical lifeycle" of a Fragment or Activity. It uses [retained fragments](https://developer.android.com/reference/android/support/v4/app/Fragment.html#setRetainInstance(boolean)) under the hood so that you get the exact same instance back. As a result, you never have to save instance state (except for persistence) or deal with the complex Android lifecycle.
