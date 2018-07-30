@@ -118,7 +118,7 @@ In this case:
 * `execute` subscribes to the stream and immediately emits `Loading<MyResponse>`. It will then emit either `Success<MyResponse>` or `Fail<MyResponse>` depending on the result.
 * For each emission, it will call the reducer. This is simple to `setState` in the [Updating State](https://github.com/airbnb/MvRx/wiki#updating-state) section. Inside the block:
     * `it` is the Async value emitted.
-    * `copy` is the copy function from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html)
+    * `copy` is the copy function from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html).
     * The block implicitly returns the result of the copy function which is the updated state.
 
 # Simple Example
