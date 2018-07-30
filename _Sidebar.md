@@ -3,7 +3,6 @@
     * [View](https://github.com/airbnb/MvRx/wiki/Home#view)
     * [ViewModel](https://github.com/airbnb/MvRx/wiki/Home#viewmodels)
     * [State](https://github.com/airbnb/MvRx/wiki/Home#state)
-* [Secondary Concepts](https://github.com/airbnb/MvRx/wiki/Home#secondary-concepts)
     * [Async](https://github.com/airbnb/MvRx/wiki/Home#asynct)
 * [Simple Example](https://github.com/airbnb/MvRx/wiki/Home#simple-example)
 * [Threading](https://github.com/airbnb/MvRx/wiki/Home#threading-in-mvrx)
