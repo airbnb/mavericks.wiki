@@ -64,7 +64,14 @@ Conceptually, this is extremely similar to React's [setState](https://reactjs.or
 `MvRxState` is an immutable Kotlin data class. `MvRxViewModels` are generic on a state class and have a single state object that they control. State can only be modified inside of a `MvRxViewModel` but can be observed by anybody.
 
 #### Initial State
-All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. However, if you need to pass some default state such as an id, you can create a secondary constructor that takes a parcelable args class. MvRx will look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class.
+All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. 
+
+However, if you need to pass some default state such as an id, you can _create a secondary constructor that takes a parcelable args class_. MvRx will automatically look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class like this:
+```
+data class MyState(val foo: Int) : MvRxState {
+    constructor(args: MyArgs) : this(args.foo)
+}
+```
 
 Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
 
