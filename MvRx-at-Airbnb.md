@@ -5,6 +5,8 @@
 ### Activies
 You don't need to create your own `Activity` with MvRx. When you register your Fragment in `MvRxFragments` (detailed below), the factory it returns includes a `newInstance`, `newIntent`, and `startActivity` function.
 
+Under the hood, it uses a default `MvRxActivity` class that acts as a host for your Fragments.
+
 ### MvRxFragments (registering and creating a Fragment)
 Add your Fragment to `MvRxFragments` like this:
 ```
