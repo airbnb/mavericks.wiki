@@ -102,7 +102,7 @@ println(foo()) // 5
 foo = Fail(IllegalStateException("bar"))
 println(foo()) // null
 ```
-
+#### Observable<T>.execute { ... }
 `MvRxViewModel` ships with the following type extension: `Observable<T>.execute(reducer: S.(Async<V>) -> S)`.
 This looks simple but its implications are powerful. When you call `execute` on an observable, it will subscribe to it, immediately emit `Loading`, and then will emit `Success` or `Fail` for `onNext` and `onError` events on the observable stream.
 
