@@ -86,11 +86,12 @@ or
 
 
 ## Async\<T\>
-MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a sealed class with four states:
+MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a [sealed class](https://kotlinlang.org/docs/reference/sealed-classes.html) with four subclasses:
 * Uninitialized
 * Loading
 * Success
 * Fail
+    * Fail has an `error` property to retrieve the failure.
 
 You can directly call an Async object and it will return either the value if it is `Success` or null otherwise thanks to Kotlin's [invoke operator](https://kotlinlang.org/docs/reference/operator-overloading.html#invoke).
 For example:
