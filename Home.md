@@ -7,6 +7,8 @@ MvRx is built on top of the following technologies and concepts:
 * React (conceptually)
 * [Epoxy](https://github.com/airbnb/epoxy) (optional but recommended)
 
+If you are not familiar with Kotlin, in particular, [data classes](https://kotlinlang.org/docs/reference/data-classes.html), and [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver), please run through [Kotlin Koans](https://kotlinlang.org/docs/tutorials/koans.html) or other Kotlin tutorials before continuing with MvRx.
+
 ## **Note to the community**
 MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has become the default way we write Android code at Airbnb. Given that, we will be developing and maintaining MvRx primarily to support our own needs. MvRx has been extremely effective for us so we are excited to share it with the community but for any feature requests, we will need to consider its potential applications at Airbnb, maintenance overhead, and product roadmap.
 
@@ -41,16 +43,19 @@ State can be accessed with `val (state) = withState()`. State could be a simple 
 
 #### Updating State
 ViewModels are the only object that can modify state. To do so, they can call `setState`.
-If the API were verbose, it would look like:
+The `setState` block is called a `reducer` and is called with the current state as the receiver type of the block and returns the new state like this:
 ```kotlin
-setState { currentState, asyncValue ->
-    return currentState.copy(asyncValue = asyncValue)
+setState { copy(checked = true) }
+```
+
+For clarity, a verbose version of the API would look like:
+```kotlin
+setState { currentState ->
+    return currentState.copy(checked = true)
 }
 ```
 However, with Kotlin [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver) and some syntactic sugar, it looks like this in practice:
-```kotlin
-setState { copy(asyncValue = it) }
-```
+
 Conceptually, this is extremely similar to React's [setState](https://reactjs.org/docs/react-component.html#setstate) function including the fact that it isn't run synchronously (see the section on threading).
 
 ## State
@@ -84,6 +89,18 @@ This looks simple but its implications are powerful. When you call `execute` on 
 
 For each event it emits, it will call the `reducer` which takes the current state and returns an updated state.
 At Airbnb, our network requests are observables so we can call execute them directly without having to worry about separate success and failure handlers as demonstrated in the example below.
+
+Executing a network request looks like:
+```kotlin
+MyRequest.create(123).execute { copy(response = it) }
+```
+In this case:
+* `MyRequest.create(123)` returns `Observable<MyResponse>`
+* `execute` subscribes to the stream and immediately emits `Loading<MyResponse>`. It will then emit either `Success<MyResponse>` or `Fail<MyResponse>` depending on the result.
+* For each emission, it will call the reducer. This is simple to `setState` in the [Updating State](https://github.com/airbnb/MvRx/wiki#updating-state) section. Inside the block:
+    * `it` is the Async value emitted.
+    * `copy` is the copy function from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html)
+    * The block implicitly returns the result of the copy function which is the updated state.
 
 # Simple Example
 ```kotlin
