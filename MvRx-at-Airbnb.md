@@ -8,7 +8,8 @@ You don't need to create your own `Activity` with MvRx. When you register your F
 Under the hood, it uses a default `MvRxActivity` class that acts as a host for your Fragments.
 
 ### MvRxFragments (registering and creating a Fragment)
-Add your Fragment to `MvRxFragments` like this:
+Fragments are registered as function inside of a class that extends `Fragments`.
+If your Fragment should be accessible to other modules, put it in `MvRxFragments` in the `intent` module. Otherwise, create a Fragments class in your module.
 ```
 object YourFeature : Fragments("com.airbnb.android.yourfeature") {
     fun yourFragment() = create(".YourFragment")
