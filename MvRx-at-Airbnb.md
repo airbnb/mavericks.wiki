@@ -26,12 +26,8 @@ MvRxFragment includes a default layout with:
 * A CoordinatorLayout configured for PopTarts/Snackbars.
 These can be accessed in a child fragment with the `recyclerView`, `toolbar` and `footerContainer` properties.
 
-#### Custom Layout
-If you want to use a custom layout, override the `layout()` function and return your own. If you use `R.id.toolbar`, `R.id.recycler_view`, and `R.id.footer_container`, MvRxFragment will wire them up as if you used the default layout so it can save you that overhead.
-The properties mentioned above will also be wired up. There are optional versions of the properties prefixed with `optional`.
-
 #### Setting your EpoxyModels.
-Override `buildModels()` in your Fragment. It will get called every time the state for any of your ViewModels changes.
+Override `buildModels()` in your Fragment. When you use the MvRx ViewModel delegates (like `fragmentViewModel`), it will automatically subscribe to any changes and request model build any time it changes.
 
 #### Setting a footer
 override `buildFooter()` and return a single epoxy model like this:
@@ -52,6 +48,9 @@ Then:
 private val args by arg<YourArgs>()
 ```
 
+#### Custom Layout
+If you want to use a custom layout, override the `layout()` function and return your own. If you use `R.id.toolbar`, `R.id.recycler_view`, and `R.id.footer_container`, MvRxFragment will wire them up as if you used the default layout so it can save you that overhead.
+The properties mentioned above will also be wired up. There are optional versions of the properties prefixed with `optional`.
 
 #### Setting a custom menu
 Override `toolbarMenuRes` with your menu resource. Then you just have to override `onOptionsItemSelected`.
