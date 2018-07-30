@@ -1,6 +1,6 @@
 **Non-Airbnb engineers**: this page serves as a reference for what MvRx looks like us. Feel free to pick and choose parts that are applicable for you.
 
-**Airbnb employees**: this page contains documentation for the Airbnb-specific APIs added on top of MvRx.
+**Airbnb engineers**: this page contains documentation for the Airbnb-specific APIs added on top of MvRx.
 
 ### Activies
 You don't need to create your own `Activity` with MvRx. When you register your Fragment in `MvRxFragments` (detailed below), the factory it returns includes a `newInstance`, `newIntent`, and `startActivity` function.
