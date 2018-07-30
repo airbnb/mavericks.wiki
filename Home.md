@@ -1,4 +1,4 @@
-MvRx is a product framework for Airbnb designed to make creating Android apps fast, fun, and reliable. Since it was introduced at Airbnb, it was used to create over 70 new and unique screens in just three months.
+MvRx (pronounced mavericks) is a product framework for Airbnb designed to make creating Android apps fast, fun, and reliable. Since it was introduced at Airbnb, it was used to create over 70 new and unique screens in just three months.
 
 MvRx is built on top of the following technologies and concepts:
 * Kotlin
