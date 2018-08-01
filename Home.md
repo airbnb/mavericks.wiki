@@ -248,7 +248,9 @@ Traditionally, you would use `savedInstanceState` to save important information.
 Sometimes, Android will kill your process to save memory and restore your app in a new process with just `savedInstanceState`. In this case, Google recommends saving just enough data such as ids so that you can re-fetch what you need. When you return to your app, MvRx will attempt to recreate all ViewModels that existed in the original process. In most cases, the initial state created from default state or fragment arguments (see above) is enough. However, if you would like to persist individual pieces in state, you may annotate properties in your state class with `@PersistState`. Note that these properties must be `Parcelable` or `Serializable` and may not be Async objects because persisting and restoring `loading` states would lead to a broken user experience.
 
 # Debug Checks
-MvRx runs a number of additional checks in debug to ensure correct usage. These checks include:
+
+MvRx has a debug mode that enables some new checks. When you integrate MvRx into your app, you will need to create your own MvRxViewModel that extends BaseMvRxViewModel. One of the required things to override is protected abstract val debugMode: Boolean. You could set it to something like BuildConfig.DEBUG.
+The checks include:
 * Running all state reducers twice and ensuring that the resulting state is the same. This ensures that reducers are pure. To understand this better, read the [Redux prerequisite concepts](https://redux.js.org/recipes/structuring-reducers/prerequisite-concepts).
 * All state properties are immutable `vals` not `vars`.
 * State types are not one of: ArrayList, SparseArray, LongSparseArray, SparseArrayCompat, ArrayMap, and HashMap.
