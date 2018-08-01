@@ -21,7 +21,24 @@ A `MvRxView` is what the users sees and interacts with. It is free of business l
 Views should be considered ephemeral. `invalidate()` will be called any time state changes. As a result, you should use something like [epoxy](https://github.com/airbnb/epoxy) or optimize your view's setters to no-op if the same data is set again.
 
 #### Accessing State
-State can be accessed with `val (state) = withState(viewModel)`. If you have multiple viewModels, you can synchronously get all state with `val (state1, state2) = withState(viewModel1, viewModel2)`. This syntax using [Kotlin destructuring](https://kotlinlang.org/docs/reference/multi-declarations.html).
+State can be accessed with a `withState` block such as:
+```kotlin
+withState(viewModel) { state ->
+  ...
+}
+```
+If you have multiple viewModels, there are overloaded versions like:
+```kotlin
+withState(viewModel1, viewModel2) { state1, state2 ->
+    ...
+}
+```
+This block is _run synchronously_ with a snapshot of the state from your ViewModels. It also returns the last expression in the block so it can be used like this:
+```kotlin
+fun isInteractive() = withState(viewModel) { state ->
+    state.foo is Success && state.bar is Success
+}
+```
 
 #### ViewModel Scope
 ViewModels can either be scoped to a `Fragment` or an `Activity`. A `Fragment` and `Activity` each contain a map of `String` keys to `ViewModel` instances. By default, the key is derived from the class name but you can override it. In general, if your state is only applicable to the current screen, scope it to the `Fragment`. However, if data is shared across multiple screens, scope it to the `Activity`.
