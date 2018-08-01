@@ -86,7 +86,7 @@ setState { currentState ->
     return currentState.copy(checked = true)
 }
 ```
-However, with Kotlin [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver) and some syntactic sugar, it looks like this in practice:
+The MvRx syntax leverages Kotlin [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver) and `copy` from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html).
 
 Conceptually, this is extremely similar to React's [setState](https://reactjs.org/docs/react-component.html#setstate) function including the fact that it isn't run synchronously (see the section on threading).
 
