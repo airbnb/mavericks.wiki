@@ -12,7 +12,6 @@
 ### Advanced Concepts
 * [MvRxViewModel](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxviewmodel)
 * [MvRxView](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxview)
-* [Debug Checks](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#debug-checks)
 ### MvRx at Airbnb
 * [MvRxFragments](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxfragments-registering-and-creating-a-fragment)
 * [MvRxFragment](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxfragment)
