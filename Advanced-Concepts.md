@@ -45,7 +45,7 @@ You can log all state changes to logcat with `logStateChanges`
 
 # MvRxView
 
-# MvRx Debug Checks
+# Debug Checks
 MvRx has a debug mode that enables some new checks. When you integrate MvRx into your app, you will need to create your own `MvRxViewModel` that extends `BaseMvRxViewModel`. One of the required things to override is `protected abstract val debugMode: Boolean`. You could set it to something like `BuildConfig.DEBUG`.
 
 When `debugMode` is enabled, MvRx:
