@@ -58,7 +58,20 @@ This lifecycle diagram clearly illustrates how ViewModels simplify lifecycles on
 The main difference between Google ViewModels and MvRx ViewModels is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class rather than using `LiveData`. Views can only call functions on it and observe its state. 
 
 #### Accessing State
-State can be accessed with `val (state) = withState()`. State could be a simple property but it was chosen to be this way to be consistent with how state is accessed in `MvRxView`.
+State can be accessed with `withState` block like:
+```kotlin
+withState { state ->
+    ...
+}
+```
+Unlike in a View/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so if you had code like this (which we don't recommend):
+```kotlin
+fun fetchSomething() = withState { state ->
+    if (state.foo is Loading) return@withState
+    MyRequest().execute { copy(foo = it) }
+}
+```
+If you were to call `fetchSomething()` twice in succession, it would execute the first `withState` then process the state update from `execute` before running the `withState` call from the second `fetchSomething()`. Without this behavior, the second `withState` call would run before `Loading()` has been emitted from `execute` so the `is Loading` check would return false and you would end up executing a second request.
 
 #### Updating State
 ViewModels are the only object that can modify state. To do so, they can call `setState`.
