@@ -16,6 +16,9 @@ MvRx comes with a few `shouldUpdate` helpers out of the box including:
 * `onSuccess`: Calls the subscriber when an `Async` state property transitions from non-`Success` to `Success`.
 * `propertyWhitelist`: A vararg of state properties to monitor for updates.
 
+### Debugging State
+Call `logStateChanges()` in the `init` of your ViewModel and if `debugMode` is set to true, it will log all state changes to logcat. Assuming your state class is a Kotlin data class, the toString() should be readable.
+
 ### Pagination
 A successful pattern for pagination has been to have one state property store `Async<List<T>>` while another stores `List<T>`. The `Async` property contains the network request of the current page. This can be checked to prevent us from requesting duplicate pages simultaneously and can be queried to determine whether or not to show a loading indicator.
 The reducer for the pagination request should append results to the results list if it is successful like:
