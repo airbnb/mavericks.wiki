@@ -44,11 +44,3 @@ init {
 You can log all state changes to logcat with `logStateChanges`
 
 # MvRxView
-
-# Debug Checks
-MvRx has a debug mode that enables some new checks. When you integrate MvRx into your app, you will need to create your own `MvRxViewModel` that extends `BaseMvRxViewModel`. One of the required things to override is `protected abstract val debugMode: Boolean`. You could set it to something like `BuildConfig.DEBUG`.
-
-When `debugMode` is enabled, MvRx:
-* Will run your `setState` reducers twice and assert that they are equal. This is to enforce that reducers are pure functions.
-* Will run several immutability asserts on your State class.
-* Require your state class to be public so that it can be created by MvRx.
