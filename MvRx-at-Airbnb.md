@@ -70,8 +70,17 @@ You shouldn't need to use any actual Fragment lifecycles. However, if you need t
 
 #### Wiring up a failure PopTart
 To have a retry-able and swipe-able `PopTart` appear for the failure of a network request, add this to `initView`:
+
 ```kotlin
-registerFailurePoptart(viewModel1, AnnotatedDemoState::listing, viewModel1::fetchListing())
+registerFailurePoptart(viewModel, AnnotatedDemoState::listing) { fetchListing() }
+```
+
+Alternatively, you can register multiple properties for the same view model like this
+```
+registerFailurePoptarts(viewModel) {
+     property(MyState::listing) { fetchListing() }
+     property(MyState::translation) { fetchTranslation() } 
+}
 ```
 
 #### TTI
