@@ -17,4 +17,4 @@
 * [MvRxFragment](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxfragment)
 * [MvRxViewModel](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#mvrxviewmodel)
 ### Integrating MvRx
-#* [Steps Required](https://github.com/airbnb/MvRx/wiki/Integrating-MvRx-In-Your-App#steps-required)
+* [Steps Required](https://github.com/airbnb/MvRx/wiki/Integrating-MvRx-In-Your-App#steps-required)
