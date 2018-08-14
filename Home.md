@@ -1,55 +1,36 @@
-MvRx (pronounced mavericks) is a product framework for Airbnb designed to make creating Android apps fast, fun, and reliable. Since it was introduced at Airbnb, it was used to create over 70 new and unique screens in just three months.
+MvRx is the Android framework from Airbnb that we use for nearly all product development on Android.
 
-MvRx is built on top of the following technologies and concepts:
+When we began creating MvRx, our goal was not to create our own MVP/MVVM/MVC/MVI pattern for Airbnb, it was to make building products easier, faster, and more fun. All of our decisions have built on that. We believe that for MvRx to be successful, it must be effective for building everything from the simplest of screens to the most complex in our app.
+
+MvRx is Kotlin first and Kotlin only. By being Kotlin only, we could leverage several powerful language features for a cleaner API. If you are not familiar with Kotlin, in particular, [data classes](https://kotlinlang.org/docs/reference/data-classes.html), and [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver), please run through [Kotlin Koans](https://kotlinlang.org/docs/tutorials/koans.html) or other Kotlin tutorials before continuing with MvRx.
+
+MvRx is built on top of the following existing technologies and concepts:
 * Kotlin
 * Android Architecture Components
 * RxJava
 * React (conceptually)
 * [Epoxy](https://github.com/airbnb/epoxy) (optional but recommended)
 
-If you are not familiar with Kotlin, in particular, [data classes](https://kotlinlang.org/docs/reference/data-classes.html), and [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver), please run through [Kotlin Koans](https://kotlinlang.org/docs/tutorials/koans.html) or other Kotlin tutorials before continuing with MvRx.
-
 ## **Note to the community**
-MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has become the default way we write Android code at Airbnb. Given that, we will be developing and maintaining MvRx primarily to support our own needs. MvRx has been extremely effective for us so we are excited to share it with the community but for any feature requests, we will need to consider its potential applications at Airbnb, maintenance overhead, and product roadmap.
+MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has become the default way we write product at Airbnb. Given that, we will be developing and maintaining MvRx primarily to support our own needs. MvRx has been extremely effective for us so we are excited to share it with the community but for any feature requests, we will need to consider its potential applications at Airbnb, maintenance overhead, and product roadmap.
 
 
 # Core Concepts
 
-## View
-A `MvRxView` is what the users sees and interacts with. It is free of business logic like network requests. `MvRxView` is a simple interface. It's main function is `invalidate()` which signals that state has changed and the view should update. At Airbnb, we implement `MvRxView` in a `Fragment`. We strongly recommend going this route because MvRx simplifies many of the frustrations around Fragments and Google is starting to invest in and build more libraries around them.
+## State
+`MvRxState` is an interface that you should extend with an immutable kotlin data class. Your ViewModel will be generic generic on this state class. State can only be modified inside of a `MvRxViewModel` but can observe it anywhere.
 
-Views should be considered ephemeral. `invalidate()` will be called any time state changes. As a result, you should use something like [epoxy](https://github.com/airbnb/epoxy) or optimize your view's setters to no-op if the same data is set again.
-
-#### Accessing State
-State can be accessed with a `withState` block such as:
-```kotlin
-withState(viewModel) { state ->
-  ...
-}
-```
-If you have multiple viewModels, there are overloaded versions like:
-```kotlin
-withState(viewModel1, viewModel2) { state1, state2 ->
-    ...
-}
-```
-This block is _run synchronously_ with a snapshot of the state from your ViewModels. It also returns the last expression in the block so it can be used like this:
-```kotlin
-fun isInteractive() = withState(viewModel) { state ->
-    state.foo is Success && state.bar is Success
-}
-```
-
-#### ViewModel Scope
-ViewModels can either be scoped to a `Fragment` or an `Activity`. A `Fragment` and `Activity` each contain a map of `String` keys to `ViewModel` instances. By default, the key is derived from the class name but you can override it. In general, if your state is only applicable to the current screen, scope it to the `Fragment`. However, if data is shared across multiple screens, scope it to the `Activity`.
-
-#### Creating and Subscribing to a ViewModel
-MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
-* `fragmentViewModel`: Create a new or fetch an existing ViewModel scoped to this `Fragment`.
-* `activityViewModel`: Create a new or fetch an existing ViewModel scoped to this Activity. This is useful for sharing data across multiple screens.
-* `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
+#### Immutability
+MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your state properties will be explicitly checked for immutability and will throw an exception if they are not. State should be mutated with Kotlin data class `copy`. [Extensions can be created on List and Map](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) to make dealing with immutable lists and maps easier.
+setState { copy(yourList = yourList + it()) }
+##### Maps
+Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
+`setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }`
+or
+`setState { copy(yourMap = yourMap.delete(“a”, “b”)) }`
 
 ## ViewModel\<S\>
+
 A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). ViewModels make Android development dramatically simpler because they are tied to the "logical lifecycle" of your screen rather than the "view lifecycle". While Fragments, Views, and Activities get recreated on configuration changes, ViewModels do not. MvRx uses Kotlin delegates to either create a new ViewModel or return the existing instance that was already created.
 This lifecycle diagram clearly illustrates how ViewModels simplify lifecycles on Android:
 ![ViewModel lifecycle](https://cdn-images-1.medium.com/max/522/1*3Kr2-5HE0TLZ4eqq8UQCkQ.png)
@@ -57,6 +38,18 @@ This lifecycle diagram clearly illustrates how ViewModels simplify lifecycles on
 
 The main difference between Google ViewModels and MvRx ViewModels is that a `MvRxViewModel` is generic on a single immutable `MvRxState` data class rather than using `LiveData`. Views can only call functions on it and observe its state. 
 
+
+#### Initial State
+All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. 
+
+However, if you need to pass some default state such as an id, you can _create a secondary constructor that takes a parcelable args class_. MvRx will automatically look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class like this:
+```
+data class MyState(val foo: Int) : MvRxState {
+    constructor(args: MyArgs) : this(args.foo)
+}
+```
+
+Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
 #### Accessing State
 State can be accessed with `withState` block like:
 ```kotlin
@@ -90,30 +83,39 @@ The MvRx syntax leverages Kotlin [receiver types](https://kotlinlang.org/docs/re
 
 Conceptually, this is extremely similar to React's [setState](https://reactjs.org/docs/react-component.html#setstate) function including the fact that it isn't run synchronously (see the section on threading).
 
-## State
-`MvRxState` is an immutable Kotlin data class. `MvRxViewModels` are generic on a state class and have a single state object that they control. State can only be modified inside of a `MvRxViewModel` but can be observed by anybody.
+## View
+A `MvRxView` is what the users sees and interacts with. It is free of business logic like network requests. `MvRxView` is a simple interface. It's main function is `invalidate()` which signals that state has changed and the view should update. At Airbnb, we implement `MvRxView` in a `Fragment`. We strongly recommend going this route because MvRx simplifies many of the frustrations around Fragments and Google is starting to invest in and build more libraries around them such as Architecture Components.
 
-#### Initial State
-All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. 
+Views should be considered ephemeral. `invalidate()` will be called every time state changes. As a result, you should use something like [epoxy](https://github.com/airbnb/epoxy) or optimize your view's setters to no-op if the same data is set again.
 
-However, if you need to pass some default state such as an id, you can _create a secondary constructor that takes a parcelable args class_. MvRx will automatically look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class like this:
+#### Accessing State
+State can be accessed with a `withState` block such as:
+```kotlin
+withState(viewModel) { state ->
+  ...
+}
 ```
-data class MyState(val foo: Int) : MvRxState {
-    constructor(args: MyArgs) : this(args.foo)
+If you have multiple viewModels, there are overloaded versions like:
+```kotlin
+withState(viewModel1, viewModel2) { state1, state2 ->
+    ...
+}
+```
+In a MvRxView, this block is _run synchronously_ with a snapshot of the state from your ViewModels. It also returns the last expression in the block so it can be used like this:
+```kotlin
+fun isInteractive() = withState(viewModel) { state ->
+    state.foo is Success && state.bar is Success
 }
 ```
 
-Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
+#### ViewModel Scope
+ViewModels can either be scoped to a `Fragment` or an `Activity`. A `Fragment` and `Activity` each contain a map of `String` keys to `ViewModel` instances. By default, the key is derived from the class name but you can override it. In general, if your state is only applicable to the current screen, scope it to the `Fragment`. However, if data is shared across multiple screens, scope it to the `Activity`.
 
-#### Immutability
-MvRxState is forced to be immutable. State should be mutated with Kotlin data class `copy`. [Extensions can be created on List and Map](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) to make dealing with immutable lists and maps easier.
-setState { copy(yourList = yourList + it()) }
-##### Maps
-Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
-`setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }`
-or
-`setState { copy(yourMap = yourMap.delete(“a”, “b”)) }`
-
+#### Creating and Subscribing to a ViewModel
+MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
+* `fragmentViewModel`: Create a new or fetch an existing ViewModel scoped to this `Fragment`.
+* `activityViewModel`: Create a new or fetch an existing ViewModel scoped to this Activity. This is useful for sharing data across multiple screens.
+* `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
 
 ## Async\<T\>
 MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a [sealed class](https://kotlinlang.org/docs/reference/sealed-classes.html) with four subclasses:
