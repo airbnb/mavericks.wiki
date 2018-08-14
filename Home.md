@@ -25,8 +25,11 @@ MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your
 setState { copy(yourList = yourList + it()) }
 ##### Maps
 Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
+
 `setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }`
+
 or
+
 `setState { copy(yourMap = yourMap.delete(“a”, “b”)) }`
 
 ## ViewModel\<S\>
