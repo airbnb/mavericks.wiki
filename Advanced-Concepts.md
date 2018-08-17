@@ -80,3 +80,19 @@ MvRx comes with a few `shouldUpdate` helpers out of the box including:
 selectSubscribe(YourState::propA) { a -> }
 selectSubscribe(YourState::propA, YourState::propB, YourState::propC) { a, b, c -> }
 ```
+
+# MvRxState
+##### Lists
+You should use Kotlin's overloaded List operators to create new immutable lists like this:
+
+```
+setState { copy(yourList = yourList + it()) }
+```
+##### Maps
+Use [custom copy and delete extension functions](https://gist.github.com/gpeal/3cf0907fc80094a833f9baa309a1f627) and treat them similar to data classes:
+
+`setState { copy(yourMap = yourMap.copy(“a” to 1, “b” to 2)) }`
+
+or
+
+`setState { copy(yourMap = yourMap.delete(“a”, “b”)) }`
