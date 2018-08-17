@@ -61,9 +61,7 @@ Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.
 #### Accessing State
 State can be accessed with `withState` block like:
 ```kotlin
-withState { state ->
-    ...
-}
+withState { state -> }
 ```
 Unlike in a View/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so if you had code like this (which we don't recommend):
 ```kotlin
@@ -105,9 +103,7 @@ withState(viewModel) { state ->
 ```
 If you have multiple viewModels, there are overloaded versions like:
 ```kotlin
-withState(viewModel1, viewModel2) { state1, state2 ->
-    ...
-}
+withState(viewModel1, viewModel2) { state1, state2 -> }
 ```
 In a MvRxView, this block is _run synchronously_ with a snapshot of the state from your ViewModels. It also returns the last expression in the block so it can be used like this:
 ```kotlin
