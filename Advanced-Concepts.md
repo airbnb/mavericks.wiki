@@ -4,17 +4,29 @@
 MvRx supports adding dependencies via constructor injection. To leverage this, create a `companion object` in your ViewModel and have it implement ` MvRxViewModelFactory<YourState>`. That will force you to implement a `create` function. It will pass in the `FragmentActivity` that hosts the fragment. You should use that, if needed, to get or create your dagger/DI component and inject what you need. **DO NOT** pass a reference of your activity to your ViewModel. It will leak your Activity. Pass the application context if you must.
 
 ### Subscribing to state manually.
-There may be times in which you want to subscribe to state changes outside of it simply calling `invalidate()` on your view. From within your viewModel, you can simply call `subscribe { ... }` From outside, you must pass in a `LifecycleOwner`. The Airbnb MvRxFragment adds [this extension](https://gist.github.com/gpeal/fcb2cd8ec42895c029b0ceb56e4f6a76) which makes subscribe automatically pass itself in.
+You can subscribe to state changes in your ViewModel. You may want to do this for logging, for example. This usually done in the `init { ... }` block.
+You can subscribe to state changes with:
 
-### Subscribing to current + previous state
-If you need the previous version of the state in addition to the new state, you can use `subscribeWithHistory` instead of `subscribe`.
+```kotlin
+subscribe { state -> }
+```
 
-### Subscribing to only certain state updates
-`MvViewModel` subscriptions have an optional `shouldUpdate` parameter. It is a lambda that takes the old state and new state and returns whether to call the subscriber. This is functionally equivalent to having an `if` block in the beginning of  your subscriber.
+```kotlin
+subscribeWithHistory { oldState, newState -> }
+```
 
+```kotlin
+subscribe(shouldUpdate = onSuccess(YourState::asyncProp)) { state -> }
+```
 MvRx comes with a few `shouldUpdate` helpers out of the box including:
 * `onSuccess`: Calls the subscriber when an `Async` state property transitions from non-`Success` to `Success`.
 * `propertyWhitelist`: A vararg of state properties to monitor for updates.
+
+
+```kotlin
+selectSubscribe(YourState::propA) { a -> }
+selectSubscribe(YourState::propA, YourState::propB, YourState::propC) { a, b, c -> }
+```
 
 ### Debugging State
 Call `logStateChanges()` in the `init` of your ViewModel and if `debugMode` is set to true, it will log all state changes to logcat. Assuming your state class is a Kotlin data class, the toString() should be readable.
@@ -44,3 +56,27 @@ init {
 You can log all state changes to logcat with `logStateChanges`
 
 # MvRxView
+### Subscribing to state manually.
+You can subscribe to state changes in your View. You may want to do this for logging, for example.
+You can subscribe to state changes with:
+
+```kotlin
+viewModel.subscribe { state -> }
+```
+
+```kotlin
+viewModel.subscribeWithHistory { oldState, newState -> }
+```
+
+```kotlin
+viewModel.subscribe(shouldUpdate = onSuccess(YourState::asyncProp)) { state -> }
+```
+MvRx comes with a few `shouldUpdate` helpers out of the box including:
+* `onSuccess`: Calls the subscriber when an `Async` state property transitions from non-`Success` to `Success`.
+* `propertyWhitelist`: A vararg of state properties to monitor for updates.
+
+
+```kotlin
+selectSubscribe(YourState::propA) { a -> }
+selectSubscribe(YourState::propA, YourState::propB, YourState::propC) { a, b, c -> }
+```
