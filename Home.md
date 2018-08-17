@@ -21,7 +21,7 @@ MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has becom
 `MvRxState` is an interface that you should extend with an immutable kotlin data class. Your ViewModel will be generic generic on this state class. State can only be modified inside of a `MvRxViewModel` but can observe it anywhere.
 
 #### Immutability
-MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your state properties will be explicitly checked for immutability and will throw an exception if they are not. State should be mutated with Kotlin data class `copy`. For more information on how to deal with immutable lists and maps, view the section in Advanced Concepts.
+MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your state properties will be explicitly checked for immutability and will throw an exception if they are not. State should be mutated with Kotlin data class `copy`. For more information on how to deal with immutable lists and maps, view the section in [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxstate).
 
 ## ViewModel\<S\>
 
