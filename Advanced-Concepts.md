@@ -18,6 +18,7 @@ class MyViewModel(
     }
 }
 ```
+And we use this pattern in the sample app [here](https://github.com/airbnb/MvRx/blob/master/sample/src/main/java/com/airbnb/mvrx/sample/features/dadjoke/DadJokeIndexFragment.kt).
 
 ### Subscribing to state manually.
 You can subscribe to state changes in your ViewModel. You may want to do this for logging, for example. This usually done in the `init { ... }` block.
