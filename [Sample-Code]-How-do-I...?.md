@@ -62,3 +62,7 @@ class YourViewModel(override val initialState: YourState) : MvRxViewModel<YourSt
     }
 }
 ```
+
+### Handle pagination
+Use two properties on your state class: one of the current pagination request and one for the cumulative list of data.
+Use the request to determine whether to show things like loading states. Append the successful response to the list of data to use for rendering the items or to get the offset to fetch the next page. See the demo [here](https://github.com/airbnb/MvRx/blob/master/sample/src/main/java/com/airbnb/mvrx/sample/features/dadjoke/DadJokeIndexFragment.kt#L30).
