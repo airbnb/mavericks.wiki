@@ -1,3 +1,9 @@
+### Use Fragment arguments in initial state?
+Follow the docs [here](https://github.com/airbnb/MvRx/wiki#initial-state)
+
+### Use constructor dependency injection in my ViewModel?
+Follow the docs [here](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#constructor-dependency-injection)
+
 ### Create a ViewModel from my Fragment?
 ```kotlin
 // Scoped to a Fragment
