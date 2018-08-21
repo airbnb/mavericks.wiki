@@ -1,8 +1,8 @@
 ### Use Fragment arguments in initial state?
-Follow the docs [here](https://github.com/airbnb/MvRx/wiki#initial-state)
+Follow the docs [here](https://github.com/airbnb/MvRx/wiki#initial-state).
 
 ### Use constructor dependency injection in my ViewModel?
-Follow the docs [here](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#constructor-dependency-injection)
+Follow the docs [here](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#constructor-dependency-injection).
 
 ### Create a ViewModel from my Fragment?
 ```kotlin
@@ -72,3 +72,6 @@ class YourViewModel(override val initialState: YourState) : MvRxViewModel<YourSt
 ### Handle pagination
 Use two properties on your state class: one of the current pagination request and one for the cumulative list of data.
 Use the request to determine whether to show things like loading states. Append the successful response to the list of data to use for rendering the items or to get the offset to fetch the next page. See the demo [here](https://github.com/airbnb/MvRx/blob/master/sample/src/main/java/com/airbnb/mvrx/sample/features/dadjoke/DadJokeIndexFragment.kt#L30).
+
+### Handle onSaveInstanceState and persistence across process restoration?
+Follow the docs [here](https://github.com/airbnb/MvRx/wiki#persistence).
