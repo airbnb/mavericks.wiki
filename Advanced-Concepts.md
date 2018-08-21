@@ -3,6 +3,22 @@
 ### Adding Dependencies
 MvRx supports adding dependencies via constructor injection. To leverage this, create a `companion object` in your ViewModel and have it implement ` MvRxViewModelFactory<YourState>`. That will force you to implement a `create` function. It will pass in the `FragmentActivity` that hosts the fragment. You should use that, if needed, to get or create your dagger/DI component and inject what you need. **DO NOT** pass a reference of your activity to your ViewModel. It will leak your Activity. Pass the application context if you must.
 
+The code looks like this:
+```kotlin
+class MyViewModel(
+    override val initialState: MyState, 
+    private val repository: MyRepository
+) : MvRxViewModel<MyState>() {
+    ...
+    companion object MvRxViewModelFactory<MyState> {
+        override fun create(activity: FragmentActivity, state: MyState): BaseMvRxViewModel<MyState> {
+            val repository: MyRepository by activity.inject()
+            return MyViewModel(state, repository)
+        }
+    }
+}
+```
+
 ### Subscribing to state manually.
 You can subscribe to state changes in your ViewModel. You may want to do this for logging, for example. This usually done in the `init { ... }` block.
 You can subscribe to state changes with:
