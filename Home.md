@@ -42,6 +42,7 @@ data class MyState(val foo: Int) : MvRxState {
     constructor(args: MyArgs) : this(args.foo)
 }
 ```
+You can have multiple secondary constructors if you need to and MvRx will use the one that matches your args type.
 
 Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
 #### Accessing State
