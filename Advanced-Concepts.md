@@ -1,6 +1,6 @@
 # MvRxViewModel
 
-### Adding Dependencies
+### Constructor Dependency Injection
 MvRx supports adding dependencies via constructor injection. To leverage this, create a `companion object` in your ViewModel and have it implement ` MvRxViewModelFactory<YourState>`. That will force you to implement a `create` function. It will pass in the `FragmentActivity` that hosts the fragment. You should use that, if needed, to get or create your dagger/DI component and inject what you need. **DO NOT** pass a reference of your activity to your ViewModel. It will leak your Activity. Pass the application context if you must.
 
 The code looks like this:
