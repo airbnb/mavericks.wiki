@@ -83,16 +83,29 @@ registerFailurePoptarts(viewModel) {
 }
 ```
 
-#### TTI
-MvRx includes a simple way to track TTI on a page. Override `isInteractive` and return the appropriate `TTIState` for the current state. A `PerformanceLogger` will automatically start in `onCreate` and will log appropriately the first time `isInteractive` returns `INTERACTIVE`, `FAILED`, or `CANCELLED`.
-To make logging easier, there is a helper function that takes a vararg `Async` state properties and returns the appropriate TTI state.
+#### Logging
+MvRx includes a simple way to track impression and TTI logging on a page. Override `loggingConfig` and return an object that defines your logging parameters.
+
 Use it like this:
 ```kotlin
-override fun isInteractive(): TTIState {
-    val (state) = withState(viewModel)
-    return mergeAsyncProperties(state.asyncProp1, state.asyncProp2)
-}
+override fun loggingConfig() = withState(viewModel) { state ->
+        LoggingConfig(
+            pageName = PageName.PdpHomeMarketplace,
+            tti = Tti(
+                name = "p3_tti",
+                dependencies = listOf(state.listingDetails, state.bookingDetails),
+                metadata = {
+                    kv("search_id", state.searchSessionId)
+                    kv("id_listing", state.listingId)
+                }
+            )
+        )
+    }
 ```
+
+If a `LoggingConfig` object is provided then an impression will be logged for the given pageName. If a `Tti` object is provided then a Page Interactive event will be fired when all of the `dependencies` are in the `Success` state. These dependencies must be `Async` properties in your MvRxState.
+
+If TTI is present then the impression will be logged once the page is loaded, otherwise it is logged on first view invalidation.
 
 #### onBackPressed
 Handling the back button normally requires setting a listener on `AirActivity`. As a convenience, MvRx does this automatically. You should think twice before using this but it is there if you need it.
