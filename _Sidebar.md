@@ -5,8 +5,8 @@
     * [View](https://github.com/airbnb/MvRx/wiki/Home#view)
     * [Async](https://github.com/airbnb/MvRx/wiki/Home#asynct)
 * [Simple Example](https://github.com/airbnb/MvRx/wiki/Home#simple-example)
-* [Threading](https://github.com/airbnb/MvRx/wiki/MvRx:-Android-on-Autopilot#threading-in-mvrx)
-* [MvRx for React Engineers](https://github.com/airbnb/MvRx/wiki/MvRx:-Android-on-Autopilot#mvrx-for-react-engineers)
+* [Threading](https://github.com/airbnb/MvRx/wiki/Home#threading-in-mvrx)
+* [MvRx for React Engineers](https://github.com/airbnb/MvRx/wiki/Home#mvrx-for-react-engineers)
 * [MvRx + Epoxy](https://github.com/airbnb/MvRx/wiki/Home#mvrx--epoxy)
 * [Persistence](https://github.com/airbnb/MvRx/wiki/Home#persistence)
 ### Advanced Concepts
