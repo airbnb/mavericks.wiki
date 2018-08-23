@@ -1,4 +1,4 @@
-**Non-Airbnb engineers**: this page serves as a reference for what MvRx looks like us. Feel free to pick and choose parts that are applicable for you.
+**Non-Airbnb engineers**: this page serves as a reference for what MvRx looks like for us. Feel free to pick and choose parts that are applicable for you.
 
 **Airbnb engineers**: this page contains documentation for the Airbnb-specific APIs added on top of MvRx.
 
