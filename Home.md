@@ -27,6 +27,7 @@ MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your
 
 A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). ViewModels make Android development dramatically simpler because they are tied to the "logical lifecycle" of your screen rather than the "view lifecycle". While Fragments, Views, and Activities get recreated on configuration changes, ViewModels do not. MvRx uses Kotlin delegates to either create a new ViewModel or return the existing instance that was already created.
 This lifecycle diagram clearly illustrates how ViewModels simplify lifecycles on Android:
+
 ![ViewModel lifecycle](https://cdn-images-1.medium.com/max/522/1*3Kr2-5HE0TLZ4eqq8UQCkQ.png)
 
 
