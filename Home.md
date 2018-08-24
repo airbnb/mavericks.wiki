@@ -148,17 +148,15 @@ In this case:
     * `copy` is the copy function from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html).
     * The block implicitly returns the result of the copy function which is the updated state.
 
-# Simple Example
+## Async Example
 ```kotlin
 data class MyState(val listing: Async<Listing> = Uninitialized) : MvRxState
-
 class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>() {
     init {
         fetchListing()
     }
 
     private fun fetchListing() {
-        // This handles loading, success, and failure states.
         ListingRequest.forId(1234).execute { copy(listing = it) }
     }
 }
@@ -166,22 +164,14 @@ class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>()
 class MyFragment : MvRxFragment() {
     private val viewModel by fragmentViewModel(MyViewModel::class)
 
-    override fun EpoxyController.buildModels() {
-        val (state) = withState(viewModel)
-        val listing = state.listing()
-        if (listing == null) {
-            loaderRow("loading")
+    override fun EpoxyController.buildModels() = withState(viewModel) { state ->
+        if (listing() == null) {
+            loaderRow()
             return
         }
         
         header {
-            id("marquee")
             title(listing.title)
-        }
-        
-        basicRow {
-            id("first_name")
-            title(listing.host.firstName)
         }
         // Put the rest of your epoxy models here...
     }
