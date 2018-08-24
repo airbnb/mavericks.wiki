@@ -9,6 +9,7 @@
 * [MvRx for React Engineers](https://github.com/airbnb/MvRx/wiki/Home#mvrx-for-react-engineers)
 * [MvRx + Epoxy](https://github.com/airbnb/MvRx/wiki/Home#mvrx--epoxy)
 * [Persistence](https://github.com/airbnb/MvRx/wiki/Home#persistence)
+* [Debug Checks](https://github.com/airbnb/MvRx/wiki#debug-checks)
 ### Advanced Concepts
 * [MvRxViewModel](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxviewmodel)
 * [MvRxView](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxview)
