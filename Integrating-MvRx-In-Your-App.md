@@ -1,4 +1,19 @@
-## Steps Required
-1. Either extend [BaseMvRxActivity](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxActivity.kt) or copy its setup code into your base Activity.
-2. Either extend [BaseMvRxFragment](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxFragment.kt) or copy its setup code into your base Fragment.
-3. Make your base Fragment extend [MvRxView](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/MvRxView.kt)
+# Steps Required
+### Update your Activity
+MvRx ships with a [BaseMvRxActivity](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxActivity.kt) that has the necessary setup code. It is recommended that you make your base activity just extend this. It adds very little overhead when not using MvRx and ensures that things will be set up correctly.
+
+If this is not practical for your app, you can copy implementation details from that class into your own base Activity.
+
+### Update your Fragment
+Similar to your Activity, MvRx ships with a [BaseMvRxFragment](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxFragment.kt) that has the necessary setup code. It is recommended that you make your base activity just extend this. It adds very little overhead when not using MvRx and ensures that things will be set up correctly.
+
+If this is not practical for your app, you can copy implementation details from that class into your own base Fragment.
+
+### Create your own BaseViewModel
+MvRx runs a number of [debug checks](https://github.com/airbnb/MvRx/wiki#debug-checks) to ensure that your usage of MvRx is correct. In order for that to run, you must create your own base ViewModel that passes in the correct value for `debugMode`.
+An example of this would look like [this](https://github.com/airbnb/MvRx/blob/master/sample/src/main/java/com/airbnb/mvrx/sample/core/MvRxViewModel.kt):
+```kotlin
+abstract class MvRxViewModel<S : MvRxState>(initialState: S) : BaseMvRxViewModel<S>(initialState, debugMode = BuildConfig.DEBUG)
+```
+
+All this does is ensure that the debug checks are run at the right time and exposes a new ViewModel for your features to extend.
