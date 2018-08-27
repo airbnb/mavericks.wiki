@@ -21,13 +21,13 @@ MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has becom
 ## State
 MvRxState is an immutable Kotlin data class that contains the properties necessary to render your screen.
 
-## ViewModel
+## ViewModel<S>
 MvRxViewModels handle the business logic and anything other than just rendering views. ViewModels own state and their state can be observed.
 
 ## View
 MvRxView is a `LifecycleOwner` that has an `invalidate()` function that gets called any time any of its ViewModels state changes.
 
-## Async
+## Async<T>
 Async is a Kotlin sealed class with 4 types: `Uninitialized`, `Loading`, `Success`, and `Fail`. MvRx comes with an easy extension to map `Observable<T>` to an `Async<T>` property on your state to make executing network requests and other actions trivially easy with a single line of code.
 
 # Core Concepts
