@@ -25,6 +25,16 @@ MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has becom
 #### Immutability
 MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your state properties will be explicitly checked for immutability and will throw an exception if they are not. State should be mutated with Kotlin data class `copy`. For more information on how to deal with immutable lists and maps, view the section in [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxstate).
 
+#### State Creation
+MvRx will create the initial state for your ViewModel automatically. This will use the default constructor if possible. 
+ However, if you need to pass some default state such as an id, you can _create a secondary constructor that takes a parcelable args class_. MvRx will automatically look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class like this:
+```
+data class MyState(val foo: Int) : MvRxState {
+    constructor(args: MyArgs) : this(args.foo)
+}
+```
+You can have multiple secondary constructors if you need to and MvRx will use the one that matches your args type.
+
 ## ViewModel\<S\>
 
 A `MvRxViewModel` extends Google's own [ViewModel](https://developer.android.com/reference/android/arch/lifecycle/ViewModel). ViewModels make Android development dramatically simpler because they are tied to the "logical lifecycle" of your screen rather than the "view lifecycle". While Fragments, Views, and Activities get recreated on configuration changes, ViewModels do not. MvRx uses Kotlin delegates to either create a new ViewModel or return the existing instance that was already created.
@@ -37,15 +47,7 @@ The main difference between Google ViewModels and MvRx ViewModels is that a `MvR
 
 
 #### Initial State
-All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. 
-
-However, if you need to pass some default state such as an id, you can _create a secondary constructor that takes a parcelable args class_. MvRx will automatically look for the key `MvRx.KEY_ARG` in the arguments in the Fragment that created the ViewModel and call the secondary constructor of the state class like this:
-```
-data class MyState(val foo: Int) : MvRxState {
-    constructor(args: MyArgs) : this(args.foo)
-}
-```
-You can have multiple secondary constructors if you need to and MvRx will use the one that matches your args type.
+All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. If not, refer to the MvRxState section to see how you can create initial state from Fragment args.
 
 Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
 #### Accessing State
@@ -53,7 +55,7 @@ State can be accessed with `withState` block like:
 ```kotlin
 withState { state -> }
 ```
-Unlike in a View/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so if you had code like this (which we don't recommend):
+Unlike in a MvRxView/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so if you had code like this (which we don't recommend):
 ```kotlin
 fun fetchSomething() = withState { state ->
     if (state.foo is Loading) return@withState
@@ -78,6 +80,9 @@ setState { currentState ->
 The MvRx syntax leverages Kotlin [receiver types](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver) and `copy` from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html).
 
 Conceptually, this is extremely similar to React's [setState](https://reactjs.org/docs/react-component.html#setstate) function including the fact that it isn't run synchronously (see the section on threading).
+
+### Subscribing to State
+View the [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually) section for more info. This is normally done from `init`.
 
 ## View
 A `MvRxView` is what the users sees and interacts with. It is free of business logic like network requests. `MvRxView` is a simple interface. It's main function is `invalidate()` which signals that state has changed and the view should update. At Airbnb, we implement `MvRxView` in a `Fragment`. We strongly recommend going this route because MvRx simplifies many of the frustrations around Fragments and Google is starting to invest in and build more libraries around them such as Architecture Components.
@@ -110,6 +115,9 @@ MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
 * `fragmentViewModel`: Create a new or fetch an existing ViewModel scoped to this `Fragment`.
 * `activityViewModel`: Create a new or fetch an existing ViewModel scoped to this Activity. This is useful for sharing data across multiple screens.
 * `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
+
+### Subscribing to State
+View the [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually-1) section for more info. This is normally done from `onViewCreated`
 
 ## Async\<T\>
 MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a [sealed class](https://kotlinlang.org/docs/reference/sealed-classes.html) with four subclasses:
