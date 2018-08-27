@@ -1,6 +1,6 @@
 # MvRx: Android on Autopilot
 
-MvRx (pronounced mavericks) is the Android framework from Airbnb that we use for nearly all product development at Airbnb.
+MvRx (pronounced mavericks) is the Android framework from Airbnb that we use for nearly all product development at Airbnb. MvRx provides a framework that makes nearly every Android screen, from the simplest to the most complex, easier to write than before. However, it is built on top of existing components such as Fragments and architecture components so it doesn't constrain you and is easy to incrementally adopt.
 
 When we began creating MvRx, our goal was not to create yet another architecture pattern for Airbnb, it was to make building products easier, faster, and more fun. All of our decisions have built on that. We believe that for MvRx to be successful, it must be effective for building everything from the simplest of screens to the most complex in our app.
 
@@ -16,6 +16,19 @@ MvRx is built on top of the following existing technologies and concepts:
 ## **Note to the community**
 MvRx was deigned and written at Airbnb. We heavily rely on MvRx and it has become the default way we write product at Airbnb. Given that, we will be developing and maintaining MvRx primarily to support our own needs. MvRx has been extremely effective for us so we are excited to share it with the community but for any feature requests, we will need to consider its potential applications at Airbnb, maintenance overhead, and product roadmap.
 
+# Core Concepts (tl;dr version)
+
+## State
+MvRxState is an immutable Kotlin data class that contains the properties necessary to render your screen.
+
+## ViewModel
+MvRxViewModels handle the business logic and anything other than just rendering views. ViewModels own state and their state can be observed.
+
+## View
+MvRxView is a `LifecycleOwner` that has an `invalidate()` function that gets called any time any of its ViewModels state changes.
+
+## Async
+Async is a Kotlin sealed class with 4 types: `Uninitialized`, `Loading`, `Success`, and `Fail`. MvRx comes with an easy extension to map `Observable<T>` to an `Async<T>` property on your state to make executing network requests and other actions trivially easy with a single line of code.
 
 # Core Concepts
 
