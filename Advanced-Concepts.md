@@ -10,7 +10,7 @@ class MyViewModel(
     private val repository: MyRepository
 ) : MvRxViewModel<MyState>() {
     ...
-    companion object MvRxViewModelFactory<MyState> {
+    companion object : MvRxViewModelFactory<MyState> {
         // This *must* be @JvmStatic for performance reasons.
         @JvmStatic
         override fun create(activity: FragmentActivity, state: MyState): BaseMvRxViewModel<MyState> {
