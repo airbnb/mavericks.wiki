@@ -310,5 +310,8 @@ None of our sample code needs to override any lifecycles and this is no coincide
 ### LiveData
 Although MvRx uses RxJava under the hood, the MvRx APIs don't expose the RxJava subscriptions directly because you fundamentally just react to state changes. It does, however, have built-in functions for converting an RxData stream to an `Async` stream. The code for that is [here](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxViewModel.kt#L135). You could write a similar extension function for `LiveData` if you wanted.
 
-## Custom views instead of Fragments?
+### Custom views instead of Fragments?
 At Airbnb, we use Fragments for our screens. MvRx eliminates most of the lifecycle issues that have caused problems in the past. MvRx doesn't have out of the box support for using custom views instead of Fragments but we would accept a contribution from the community.
+
+### Handle clicks and UI events
+UI event listeners should exist in your `Fragment`/`MvRxView`. If it triggers a navigation event, it can happen right there. If it should trigger a state change, it should call a function on the relevant ViewModel which will trigger a state change that the view will then observer and re-render with.
