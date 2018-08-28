@@ -31,7 +31,15 @@ MvRxFragment includes a default layout with:
 These can be accessed in a child fragment with the `recyclerView`, `toolbar` and `footerContainer` properties.
 
 #### Setting your EpoxyModels.
-Override `buildModels()` in your Fragment. When you use the MvRx ViewModel delegates (like `fragmentViewModel`), it will automatically subscribe to any changes and request model build any time it changes.
+Override `epoxyController()` in your Fragment and provide the EpoxyController you would like to use to build models with. If your models are simple you can do it inline with the `simpleController` function. You can also provide a boolean for whether auto dividers should be disabled, and any view models who's state should be used.
+
+```kotlin
+override fun epoxyController() = simpleController(disableAutoDividers = true, viewModel) { state ->
+
+}
+```
+
+When you use the MvRx ViewModel delegates (like `fragmentViewModel`), it will automatically subscribe to any changes and request model build any time it changes.
 
 #### Setting a footer
 override `buildFooter()` and return a single epoxy model like this:
