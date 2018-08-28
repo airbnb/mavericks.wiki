@@ -75,3 +75,13 @@ Use the request to determine whether to show things like loading states. Append 
 
 ### Handle onSaveInstanceState and persistence across process restoration?
 Follow the docs [here](https://github.com/airbnb/MvRx/wiki#persistence).
+
+### Handle failure cases, snow snackbars, toasts, etc?
+Subscribe to state changes. Most likely, you want to trigger these when an `Async` prop changes to `Fail`. To do that:
+```
+fun onViewCreated(...) {
+    viewModes.asyncSubscribe(YourState::asyncProp, onFail = {
+        Snackbar.make(...).show
+    {
+}
+```
