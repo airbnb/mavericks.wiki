@@ -34,7 +34,7 @@ These can be accessed in a child fragment with the `recyclerView`, `toolbar` and
 Override `epoxyController()` in your Fragment and provide the EpoxyController you would like to use to build models with. If your models are simple you can do it inline with the `simpleController` function. You can also provide a boolean for whether auto dividers should be disabled, and any view models who's state should be used.
 
 ```kotlin
-override fun epoxyController() = simpleController(disableAutoDividers = true, viewModel) { state ->
+override fun epoxyController() = simpleController(viewModel, disableAutoDividers = true) { state ->
 
 }
 ```
