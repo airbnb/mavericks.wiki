@@ -11,6 +11,8 @@ class MyViewModel(
 ) : MvRxViewModel<MyState>() {
     ...
     companion object MvRxViewModelFactory<MyState> {
+        // This *must* be @JvmStatic for performance reasons.
+        @JvmStatic
         override fun create(activity: FragmentActivity, state: MyState): BaseMvRxViewModel<MyState> {
             val repository: MyRepository by activity.inject()
             return MyViewModel(state, repository)
