@@ -251,7 +251,7 @@ Conceptually, MvRx will feel very familiar for those who are used to React.
 In MvRx things should have as few side effects as possible and views should be a "pure function" of the state of its ViewModels.
 
 # MvRx & Epoxy
-MvRx integrates very well with [Epoxy](https://github.com/airbnb/epoxy) since it provides a reactive and efficient way to describe a layout. Epoxy integration does not ship with the core MvRx library, but the sample app provides detailed code examples for how Epoxy can be used. For more information, see the page on [MvRx & Epoxy](https://github.com/airbnb/MvRx/wiki/Epoxy-&-MvRx).
+MvRx integrates very well with [Epoxy](https://github.com/airbnb/epoxy) since it provides a reactive and efficient way to describe a layout - in fact, almost every page in the Airbnb app is a RecyclerView combined with Epoxy. Epoxy integration does not ship with the core MvRx library, but the sample app provides detailed code examples for how Epoxy can be used. For more information, see the page on [MvRx & Epoxy](https://github.com/airbnb/MvRx/wiki/Epoxy-&-MvRx).
 
 # Persistence
 In Android, there are two major cases in which persistence must be considered:
