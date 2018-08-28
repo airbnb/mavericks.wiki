@@ -33,7 +33,7 @@ Async is a Kotlin sealed class with 4 types: `Uninitialized`, `Loading`, `Succes
 # Core Concepts
 
 ## State
-`MvRxState` is an interface that you should extend with an immutable kotlin data class. Your ViewModel will be generic generic on this state class. State can only be modified inside of a `MvRxViewModel` but can observe it anywhere.
+`MvRxState` is an interface that you should extend with an immutable kotlin data class. Your ViewModel will be generic on this state class. State can only be modified inside of a `MvRxViewModel` but you can observe it anywhere.
 
 #### Immutability
 MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your state properties will be explicitly checked for immutability and will throw an exception if they are not. State should be mutated with Kotlin data class `copy`. For more information on how to deal with immutable lists and maps, view the section in [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxstate).
@@ -63,12 +63,13 @@ The main difference between Google ViewModels and MvRx ViewModels is that a `MvR
 All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. If not, refer to the MvRxState section to see how you can create initial state from Fragment args.
 
 Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
+
 #### Accessing State
-State can be accessed with `withState` block like:
+State can be accessed with the `withState` block like:
 ```kotlin
 withState { state -> }
 ```
-Unlike in a MvRxView/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so if you had code like this (which we don't recommend):
+Unlike in a MvRxView/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so you could have code like this (which we don't recommend):
 ```kotlin
 fun fetchSomething() = withState { state ->
     if (state.foo is Loading) return@withState
@@ -207,7 +208,14 @@ One challenging aspect of Android is that everything happens on the main thread 
 MvRx abstracts away most of the challenges of multi-threading. However, it is important to be aware of this when using MvRx. Some of its implications are:
 
 #### Accessing state
-You should only access state once at the beginning of `invalidate()`. `invalidate()` gets called on the main thread but state may be updated in the background. As a result, you should store the current state in a `val` in the beginning of `invalidate()`. In addition, `withState()` is overloaded with Kotlin [destructuring](https://kotlinlang.org/docs/reference/multi-declarations.html) to allow you to access state from multiple ViewModels simultaneously like `val (state1, state2) = withState(viewModel1, viewModel2)`.
+State is accessed with a `withState` block:
+```kotlin
+withState(viewModel) { state ->
+  ...
+}
+```
+
+This guarantees that the value of `state` within the lambda is immutable for all of the code executed within the lambda. Any other calls to `withState` may receive a different `state` object if it has changed.
 
 #### setState
 When you call `setState`, your reducer is passed on a background queue. It is not accessed synchronously and there may be other state updates in the queue that will get executed. As a result, it is extremely important that you use the current state (`this` inside of your reducer)` to create your new state rather than using a copy saved from outside your reducer.
