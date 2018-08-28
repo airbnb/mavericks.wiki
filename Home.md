@@ -277,6 +277,7 @@ Conceptually, MvRx will feel very familiar for those who are used to React.
 | `ReactComponent#state`      | `MvRxState`      |
 | `ReactComponent#setState()` | `MvRxViewModel#setState()`      |
 | [React reconciliation](https://reactjs.org/docs/reconciliation.html) | [Epoxy diffing](https://github.com/airbnb/epoxy/wiki/Diffing) |
+| Components | [Epoxy](https://github.com/airbnb/epoxy) |
 
 In MvRx things should have as few side effects as possible and views should be a "pure function" of the state of its ViewModels.
 
