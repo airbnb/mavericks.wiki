@@ -73,20 +73,24 @@ class MyViewModel(initialState: MyState) : BaseMvRxViewModel(initialState, debug
 ```
 Whenever your ViewModel is requested, it will automatically be created with the initial state.
 
-2) If your ViewModel requires external dependencies, have the ViewModel's companion object implement `MvRxStateFactory`:
+2) If your ViewModel requires external dependencies, or any constructor arguments besides initial state, have the ViewModel's companion object implement `MvRxStateFactory`:
 
 ```kotlin
 class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
     companion object : MvRxViewModelFactory<MyState, MyViewModel> {
+
         @JvmStatic override fun create(activity: FragmentActivity, state: MyState): MyViewModel {
             val dataStore: DataStore by activity.inject() // access some DI framework.
             return MyViewModel(state, dataStore)
         }
+
     } 
 }
 
 ```
-This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via it's constructor. Note: you must annotate the create function with `@JvmStatic`. This allows MvRx to create the ViewModel more efficiently.
+This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via it's constructor. 
+
+Note: you must annotate the create function with `@JvmStatic`. This allows MvRx to create the ViewModel more efficiently.
 
 #### Accessing State
 State can be accessed with the `withState` block like:
