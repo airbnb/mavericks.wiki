@@ -186,6 +186,8 @@ This looks simple but its implications are powerful. When you call `execute` on 
 For each event it emits, it will call the `reducer` which takes the current state and returns an updated state.
 At Airbnb, our network requests are observables so we can execute them directly without having to worry about separate success and failure handlers as demonstrated in the example below.
 
+MvRx will automatically dispose of the subscription in `onCleared` of the ViewModel so you never have to manage the lifecycle or unsubscribing.
+
 Executing a network request looks like:
 ```kotlin
 MyRequest.create(123).execute { copy(response = it) }
