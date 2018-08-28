@@ -7,7 +7,7 @@
 * [Simple Example](https://github.com/airbnb/MvRx/wiki/Home#simple-example)
 * [Threading](https://github.com/airbnb/MvRx/wiki/Home#threading-in-mvrx)
 * [MvRx for React Engineers](https://github.com/airbnb/MvRx/wiki/Home#mvrx-for-react-engineers)
-* [MvRx + Epoxy](https://github.com/airbnb/MvRx/wiki/Home#mvrx--epoxy)
+* [MvRx & Epoxy](https://github.com/airbnb/MvRx/wiki/Epoxy-&-MvRx)
 * [Persistence](https://github.com/airbnb/MvRx/wiki/Home#persistence)
 * [Debug Checks](https://github.com/airbnb/MvRx/wiki#debug-checks)
 ### Advanced Concepts
