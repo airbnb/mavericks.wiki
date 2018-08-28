@@ -1,6 +1,6 @@
 # MvRx: Android on Autopilot
 
-MvRx (pronounced mavericks) is the Android framework from Airbnb that we use for nearly all product development at Airbnb. MvRx provides a framework that makes nearly every Android screen, from the simplest to the most complex, easier to write than before. However, it is built on top of existing components such as Fragments and architecture components so it doesn't constrain you and is easy to incrementally adopt.
+MvRx (pronounced mavericks) is the Android framework from Airbnb that we use for nearly all product development at Airbnb. MvRx provides a framework that makes Android screens, from the simplest to the most complex, easier to write than before. However, it is built on top of existing components such as Fragments and architecture components so it doesn't constrain you and is easy to incrementally adopt.
 
 When we began creating MvRx, our goal was not to create yet another architecture pattern for Airbnb, it was to make building products easier, faster, and more fun. All of our decisions have built on that. We believe that for MvRx to be successful, it must be effective for building everything from the simplest of screens to the most complex in our app.
 
@@ -33,7 +33,7 @@ Async is a Kotlin sealed class with 4 types: `Uninitialized`, `Loading`, `Succes
 # Core Concepts
 
 ## State
-`MvRxState` is an interface that you should extend with an immutable kotlin data class. Your ViewModel will be generic on this state class. State can only be modified inside of a `MvRxViewModel` but you can observe it anywhere.
+`MvRxState` is an interface that you should extend with an immutable Kotlin data class. Your ViewModel will be generic on this state class. State can only be modified inside of a `MvRxViewModel` but you can observe it anywhere.
 
 #### Immutability
 MvRxState is forced to be immutable. If debug mode is on in your ViewModel, your state properties will be explicitly checked for immutability and will throw an exception if they are not. State should be mutated with Kotlin data class `copy`. For more information on how to deal with immutable lists and maps, view the section in [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#mvrxstate).
@@ -63,6 +63,29 @@ The main difference between Google ViewModels and MvRx ViewModels is that a `MvR
 All `MvRxViewModels` must be created with an `initialState`. In many cases, you can provide default values for all of its properties. In that case, MvRx will just create a new default instance. If not, refer to the MvRxState section to see how you can create initial state from Fragment args.
 
 Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.com/airbnb/MvRx/wiki/MvRx-at-Airbnb#fragment-args) for an even more streamlined way to pass args.
+
+#### View Model Creation
+A ViewModel can be created in two ways:
+1) If your ViewModel requires no external dependencies, create a single argument constructor with just state:
+e.g. 
+```kotlin
+class MyViewModel(initialState: MyState) : BaseMvRxViewModel(initialState, debugMode = true)
+```
+Whenever your ViewModel is requested, it will automatically be created with the initial state.
+2) If your ViewModel requires external dependencies, have the ViewModel's companion object implement `MvRxStateFactory`:
+
+```kotlin
+class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
+    companion object : MvRxViewModelFactory<MyState, MyViewModel> {
+        @JvmStatic override fun create(activity: FragmentActivity, state: MyState): MyViewModel {
+            val dataStore: DataStore by activity.inject() // access some DI framework.
+            return MyViewModel(state, dataStore)
+        }
+    } 
+}
+
+```
+This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via it's constructor.
 
 #### Accessing State
 State can be accessed with the `withState` block like:
@@ -156,7 +179,7 @@ println(foo()) // null
 This looks simple but its implications are powerful. When you call `execute` on an observable, it will subscribe to it, immediately emit `Loading`, and then will emit `Success` or `Fail` for `onNext` and `onError` events on the observable stream.
 
 For each event it emits, it will call the `reducer` which takes the current state and returns an updated state.
-At Airbnb, our network requests are observables so we can call execute them directly without having to worry about separate success and failure handlers as demonstrated in the example below.
+At Airbnb, our network requests are observables so we can execute them directly without having to worry about separate success and failure handlers as demonstrated in the example below.
 
 Executing a network request looks like:
 ```kotlin
