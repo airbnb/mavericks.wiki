@@ -299,4 +299,12 @@ The checks include:
 * Running all state reducers twice and ensuring that the resulting state is the same. This ensures that reducers are pure. To understand this better, read the [Redux prerequisite concepts](https://redux.js.org/recipes/structuring-reducers/prerequisite-concepts).
 * All state properties are immutable `vals` not `vars`.
 * State types are not one of: ArrayList, SparseArray, LongSparseArray, SparseArrayCompat, ArrayMap, and HashMap.
-* State class visibility is public so it can be created and restored.
+* State class visibility is public so it can be created and restored
+
+# What about...?
+
+### Lifecycles??
+None of our sample code needs to override any lifecycles and this is no coincidence. MvRx is completely lifecycle-aware under the hood and all of its functions from `execute` to `subscribe` to `invalidate()`. MvRx will never deliver an event outside of the `STARTED` state and it will also clean up all `execute` subscriptions in `onCleared` of the ViewModel. You don't need to pair MvRx with AutoDispose or write any manual code to make MvRx work.
+
+### LiveData
+Although MvRx uses RxJava under the hood, the MvRx APIs don't expose the RxJava subscriptions directly because you fundamentally just react to state changes. It does, however, have built-in functions for converting an RxData stream to an `Async` stream. The code for that is [here](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxViewModel.kt#L135). You could write a similar extension function for `LiveData` if you wanted.
