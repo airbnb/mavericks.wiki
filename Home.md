@@ -303,8 +303,11 @@ The checks include:
 
 # What about...?
 
-### Lifecycles??
+### Lifecycles???
 None of our sample code needs to override any lifecycles and this is no coincidence. MvRx is completely lifecycle-aware under the hood and all of its functions from `execute` to `subscribe` to `invalidate()`. MvRx will never deliver an event outside of the `STARTED` state and it will also clean up all `execute` subscriptions in `onCleared` of the ViewModel. You don't need to pair MvRx with AutoDispose or write any manual code to make MvRx work.
 
 ### LiveData
 Although MvRx uses RxJava under the hood, the MvRx APIs don't expose the RxJava subscriptions directly because you fundamentally just react to state changes. It does, however, have built-in functions for converting an RxData stream to an `Async` stream. The code for that is [here](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxViewModel.kt#L135). You could write a similar extension function for `LiveData` if you wanted.
+
+## Custom views instead of Fragments?
+At Airbnb, we use Fragments for our screens. MvRx eliminates most of the lifecycle issues that have caused problems in the past. MvRx doesn't have out of the box support for using custom views instead of Fragments but we would accept a contribution from the community.
