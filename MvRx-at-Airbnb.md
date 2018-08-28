@@ -47,9 +47,9 @@ With MvRx, you never have to manually set your arguments bundle or create argume
 Then:
 1) Use the generic `create<A>(...)` function in `MvRxFragments`. When you use the generic for, the `newInstance`, `newIntent`, and `startActivity` functions will require you to pass in your args in a type-safe manner.
 2) Give any state class used by a ViewModel in your fragment a secondary constructor that takes your args class. It will automatically be used to create the initial state for your ViewModel.
-3) If possible, your args should only be used for creating the initial state (see #2). However, if you do need to access them in your Fragment, you may do so with the `arg` delegate:
+3) If possible, your args should only be used for creating the initial state (see #2). However, if you do need to access them in your Fragment, you may do so with the `args` delegate:
 ```kotlin
-private val args by arg<YourArgs>()
+private val args by args<YourArgs>()
 ```
 
 #### Custom Layout
