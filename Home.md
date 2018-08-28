@@ -67,11 +67,12 @@ Airbnb engineers, refer to the [Airbnb section on Fragment args](https://github.
 #### View Model Creation
 A ViewModel can be created in two ways:
 1) If your ViewModel requires no external dependencies, create a single argument constructor with just state:
-e.g. 
+
 ```kotlin
 class MyViewModel(initialState: MyState) : BaseMvRxViewModel(initialState, debugMode = true)
 ```
 Whenever your ViewModel is requested, it will automatically be created with the initial state.
+
 2) If your ViewModel requires external dependencies, have the ViewModel's companion object implement `MvRxStateFactory`:
 
 ```kotlin
@@ -85,7 +86,7 @@ class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewMod
 }
 
 ```
-This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via it's constructor.
+This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via it's constructor. Note: you must annotate the create function with `@JvmStatic`. This allows MvRx to create the ViewModel more efficiently.
 
 #### Accessing State
 State can be accessed with the `withState` block like:
