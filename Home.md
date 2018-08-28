@@ -186,7 +186,7 @@ class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>()
 class MyFragment : MvRxFragment() {
     private val viewModel by fragmentViewModel(MyViewModel::class)
 
-    override fun EpoxyController.buildModels() = withState(viewModel) { state ->
+    override fun epoxyController() = simpleController(viewModel) { state ->
         if (listing() == null) {
             loaderRow()
             return
