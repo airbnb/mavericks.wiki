@@ -76,29 +76,7 @@ You can log all state changes to logcat with `logStateChanges`
 
 # MvRxView
 ### Subscribing to state manually.
-You can subscribe to state changes in your View. You may want to do this for logging, for example.
-You can subscribe to state changes with:
-
-```kotlin
-viewModel.subscribe { state -> }
-```
-
-```kotlin
-viewModel.subscribeWithHistory { oldState, newState -> }
-```
-
-```kotlin
-viewModel.subscribe(shouldUpdate = onSuccess(YourState::asyncProp)) { state -> }
-```
-MvRx comes with a few `shouldUpdate` helpers out of the box including:
-* `onSuccess`: Calls the subscriber when an `Async` state property transitions from non-`Success` to `Success`.
-* `propertyWhitelist`: A vararg of state properties to monitor for updates.
-
-
-```kotlin
-selectSubscribe(YourState::propA) { a -> }
-selectSubscribe(YourState::propA, YourState::propB, YourState::propC) { a, b, c -> }
-```
+You can call the same `subscribe`, `selectSubscribe`, and `asyncSubscribe` calls mentioned in the [ViewModel section](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually)
 
 # MvRxState
 ##### Lists
