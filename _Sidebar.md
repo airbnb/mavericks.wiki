@@ -1,4 +1,5 @@
 ### [Introduction](https://github.com/airbnb/MvRx/wiki)
+* [Core Concepts (tl;dr)](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually)
 * [Core Concepts](https://github.com/airbnb/MvRx/wiki/Home#core-concepts)
     * [State](https://github.com/airbnb/MvRx/wiki/Home#state)
     * [ViewModel](https://github.com/airbnb/MvRx/wiki/Home#viewmodels)
