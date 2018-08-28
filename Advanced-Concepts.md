@@ -78,7 +78,7 @@ You can log all state changes to logcat with `logStateChanges`
 
 # MvRxView
 ### Subscribing to state manually.
-You can call the same `subscribe`, `selectSubscribe`, and `asyncSubscribe` calls mentioned in the [ViewModel section](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually)
+You can call the same `subscribe`, `selectSubscribe`, and `asyncSubscribe` calls mentioned in the [ViewModel section](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually). These subscribe calls are automatically lifecycle-aware so you never have to worry about them being called outside of the `STARTED` state.
 
 # MvRxState
 ##### Lists
