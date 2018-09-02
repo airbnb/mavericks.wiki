@@ -30,6 +30,16 @@ viewModel.subscribe(shouldUpdate = onFail(YourState::yourAsyncProp)) { state -> 
 ##### In your ViewModel:
 Use the same functions above minus the `viewModel.` prefix. Subscriptions are usually made in the `init { ... }` of your ViewModel.
 
+##### Subscribe to a map key or derived state
+You can make properties on your state class that are derived from your constructor properties and can `selectSubscribe` to them like this:
+```kotlin
+data class MyState(myMap: Map<String, String> = emptyMap()) : MvRxState {
+    val fooKey = myMap['foo']
+}
+...
+selectSubscribe(MyState::fooKey) { ... }
+```
+
 ### Share state across Fragments?
 To share state between flows, use the `activityViewModel` or `existingViewModel` delegates explained above and you will get the exact same instance in each Fragment.
 
