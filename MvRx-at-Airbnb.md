@@ -8,17 +8,18 @@ You don't need to create your own `Activity` with MvRx. When you register your F
 Under the hood, it uses a default `MvRxActivity` class that acts as a host for your Fragments.
 
 ### MvRxFragments (registering and creating a Fragment)
-Fragments are registered as function inside of a class that extends `Fragments`.
-If your Fragment should be accessible to other modules, put it in `MvRxFragments` in the `intent` module. Otherwise, create a Fragments class in your module.
-```
+Fragments are registered as functions inside of a class that extends `Fragments`.
+If your Fragment should be accessible to other modules, put it in `MvRxFragments.kt` in the `intents` module. Otherwise, create a Fragments class in your module.
+
+```kotlin
 object YourFeature : Fragments("com.airbnb.android.yourfeature") {
     fun yourFragment() = create(".YourFragment")
     fun yourFragmentWithArgs() = create<YourArgs>(".YourArgsFragment")
 }
 ```
-The create function returns a factory with a `newInstance()`, `newIntent`, and `startActivity` helpers. If `create` has a generic type, each of the helper functions will take type-safe args.
+The `create` function returns a factory with `newInstance()`, `newIntent`, and `startActivity` functions. If `create` has a generic type, each of the helper functions will take type-safe args.
 
-MvRx will concatenate the prefix passed to `Fragments` with the suffix passed to `create()` and will create it with reflection. This enables you launch features from any module without having to add a hard dependency on it.
+MvRx will concatenate the prefix passed to `Fragments` with the suffix passed to `create()` and will create it with reflection. This enables you to launch features from any module without having to add a hard dependency on it.
 
 ### MvRxFragment
 
