@@ -17,9 +17,26 @@ object YourFeature : Fragments("com.airbnb.android.yourfeature") {
     fun yourFragmentWithArgs() = create<YourArgs>(".YourArgsFragment")
 }
 ```
-The `create` function returns a factory with `newInstance()`, `newIntent`, and `startActivity` functions. If `create` has a generic type, each of the helper functions will take type-safe args.
+The `create` function returns a factory with `newInstance`, `newIntent`, and `startActivity` functions. If `create` has a generic type, each of the helper functions will take type-safe args.
 
 MvRx will concatenate the prefix passed to `Fragments` with the suffix passed to `create()` and will create it with reflection. This enables you to launch features from any module without having to add a hard dependency on it.
+
+If arguments are used they should be a Parcelable Kotlin data class. Create a file to declare all of your arg classes in the `intents/args` directory. For example:
+
+```kotlin
+// HelperCenterArgs.kt
+
+@Parcelize
+data class HelpCenterTopicArgs(
+    val topicId: Int,
+    val isGuestMode: Boolean
+) : Parcelable
+
+@Parcelize
+data class HelpCenterChannelArgs(
+    val channels: List<String>
+) : Parcelable
+```
 
 ### MvRxFragment
 
