@@ -301,6 +301,7 @@ The checks include:
 * All state properties are immutable `vals` not `vars`.
 * State types are not one of: ArrayList, SparseArray, LongSparseArray, SparseArrayCompat, ArrayMap, and HashMap.
 * State class visibility is public so it can be created and restored
+* Each instance of your State is not mutated once it is set on the viewmodel
 
 # What about...?
 
