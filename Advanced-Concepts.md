@@ -31,22 +31,14 @@ subscribe { state -> }
 ```
 
 ```kotlin
-selectSubscribe(YourState::prop1, YourState::prop2) { prop1, prop2 -> }
+selectSubscribe(YourState::propA) { a -> }
+selectSubscribe(YourState::propA, YourState::propB, YourState::propC) { a, b, c -> }
 ```
 
 ```kotlin
 asyncSubscribe(YourState::asyncProp, onFail = { error -> ... }) { successValue -> ... }
 // or
 asyncSubscribe(YourState::asyncProp) { successValue -> ... }
-```
-MvRx comes with a few `shouldUpdate` helpers out of the box including:
-* `onSuccess`: Calls the subscriber when an `Async` state property transitions from non-`Success` to `Success`.
-* `propertyWhitelist`: A vararg of state properties to monitor for updates.
-
-
-```kotlin
-selectSubscribe(YourState::propA) { a -> }
-selectSubscribe(YourState::propA, YourState::propB, YourState::propC) { a, b, c -> }
 ```
 
 ### Debugging State
