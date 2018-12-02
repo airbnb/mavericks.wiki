@@ -97,7 +97,7 @@ State can be accessed with the `withState` block like:
 ```kotlin
 withState { state -> }
 ```
-Unlike in a MvRxView/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so you could have code like this (which we don't recommend):
+Unlike in a MvRxView/Fragment, this block is _not run synchronously_. All pending `setState` updates are run first so that your state is guaranteed to be up to date. MvRx will always run all pending `setState` updates before every single `withState` block so you could have code like this:
 ```kotlin
 fun fetchSomething() = withState { state ->
     if (state.foo is Loading) return@withState
