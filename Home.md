@@ -200,7 +200,7 @@ In this case:
     * `copy` is the copy function from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html).
     * The block implicitly returns the result of the copy function which is the updated state.
 
-## Async Example
+## Simple Example
 ```kotlin
 data class MyState(val listing: Async<Listing> = Uninitialized) : MvRxState
 class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>() {
