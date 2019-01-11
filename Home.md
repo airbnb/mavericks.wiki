@@ -47,6 +47,7 @@ data class MyState(val foo: Int) : MvRxState {
 }
 ```
 You can have multiple secondary constructors if you need to and MvRx will use the one that matches your args type.
+If you need to access a context for dependency injection, you can also create initial state [with a factory](https://github.com/airbnb/MvRx/wiki#state-factory).
 
 ## ViewModel\<S\>
 
