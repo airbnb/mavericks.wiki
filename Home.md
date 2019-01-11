@@ -115,7 +115,7 @@ class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewMod
     } 
 }
 ```
-If the `initialState` function returns a non-null state, it will be used over the states default, or arg constructor.
+If the `initialState` function returns a non-null state, it will be used over the state's default, or secondary arg constructor.
 
 #### Accessing State
 State can be accessed with the `withState` block like:
