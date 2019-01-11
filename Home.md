@@ -96,6 +96,26 @@ class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewMod
 ```
 This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via its constructor. 
 
+#### State factory
+An alternative way of creating initial state is to override `initialState` in your ViewModelFactory.
+```kotlin
+class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
+    companion object : MvRxViewModelFactory<MyState, MyViewModel> {
+
+        override fun initialState(viewModelContext: ViewModelContext): MyState? {
+            // Args are accessible from the context.
+            // val foo = vieWModelContext.args<MyArgs>.foo
+
+            // The owner is available too, if your state needs a value stored in a DI component, for example.
+            val foo = viewModelContext.activity.inject()
+            return MyState(foo)
+        }
+
+    } 
+}
+```
+This is more flexible than just using `args`. If the `initialState` function returns a non-null state, it will be used over the states default, or arg constructor.
+
 #### Accessing State
 State can be accessed with the `withState` block like:
 ```kotlin
