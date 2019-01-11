@@ -79,7 +79,7 @@ Whenever your ViewModel is requested, it will automatically be created with the 
 class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
     companion object : MvRxViewModelFactory<MyState, MyViewModel> {
 
-        @JvmStatic override fun create(viewModelContext: ViewModelContext, state: MyState): MyViewModel {
+        override fun create(viewModelContext: ViewModelContext, state: MyState): MyViewModel {
             val dataStore = if (viewModelContext is FragmentViewModelContext) {
               // If the ViewModel has a fragment scope it will be a FragmentViewModelContext, and you can access the fragment.
               viewModelContext.fragment.inject()
@@ -95,8 +95,6 @@ class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewMod
 
 ```
 This companion will be invoked anytime your ViewModel needs to be created. In tests, feel free to create the ViewModel directly via its constructor. 
-
-Note: you must annotate the create function with `@JvmStatic`. This allows MvRx to create the ViewModel more efficiently.
 
 #### Accessing State
 State can be accessed with the `withState` block like:
