@@ -78,7 +78,7 @@ Whenever your ViewModel is requested, it will automatically be created with the 
 
 ```kotlin
 class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
-    companion object : MvRxViewModelFactory<MyState, MyViewModel> {
+    companion object : MvRxViewModelFactory<MyViewModel, MyState> {
 
         override fun create(viewModelContext: ViewModelContext, state: MyState): MyViewModel {
             val dataStore = if (viewModelContext is FragmentViewModelContext) {
@@ -101,7 +101,7 @@ This companion will be invoked anytime your ViewModel needs to be created. In te
 An alternative way of creating initial state is to override `initialState` in your ViewModelFactory.
 ```kotlin
 class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
-    companion object : MvRxViewModelFactory<MyState, MyViewModel> {
+    companion object : MvRxViewModelFactory<MyViewModel, MyState> {
 
         override fun initialState(viewModelContext: ViewModelContext): MyState? {
             // Args are accessible from the context.
