@@ -71,7 +71,7 @@ class MyViewModel(initialState: MyState) : BaseMvRxViewModel(initialState, debug
 ```
 Whenever your ViewModel is requested, it will automatically be created with the initial state.
 
-2) If your ViewModel requires external dependencies, or any constructor arguments besides initial state, have the ViewModel's companion object implement `MvRxStateFactory`:
+2) If your ViewModel requires external dependencies, or any constructor arguments besides initial state, have the ViewModel's companion object implement `MvRxViewModelFactory`:
 
 ```kotlin
 class MyViewModel(initialState: MyState, dataStore: DataStore) : BaseMvRxViewModel(initialState, debugMode = true) {
