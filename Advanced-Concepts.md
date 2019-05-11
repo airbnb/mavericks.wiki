@@ -59,9 +59,9 @@ If you have an async request that is dependent on another, execute them like thi
 ```kotlin
 /* In ViewModel */
 init {
-    onSubscribe(onSuccess(MyState::request1)) {
+    asyncSubscribe(MyState::request1), onSuccess = {
         fetchRequest2()
-    }
+    })
 }
 ```
 
