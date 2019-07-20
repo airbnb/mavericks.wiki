@@ -11,23 +11,9 @@ MvRx is built on top of the following existing technologies and concepts:
 * Android Architecture Components
 * RxJava
 * React (conceptually)
-* [Epoxy](https://github.com/airbnb/epoxy) (optional but recommended)
+* [Epoxy](https://github.com/airbnb/epoxy) (optional)
 
-# Core Concepts (tl;dr version)
-
-## State
-MvRxState is an immutable Kotlin data class that contains the properties necessary to render your screen.
-
-## ViewModel<S>
-MvRxViewModels handle the business logic and anything other than just rendering views. ViewModels own state and their state can be observed.
-
-## View
-MvRxView is a `LifecycleOwner` that has an `invalidate()` function that gets called any time any of its ViewModels state changes.
-
-## Async<T>
-Async is a Kotlin sealed class with 4 types: `Uninitialized`, `Loading`, `Success`, and `Fail`. MvRx comes with an easy extension to map `Observable<T>` to an `Async<T>` property on your state to make executing network requests and other actions trivially easy with a single line of code.
-
-## Simple Example
+# Simple Example
 ```kotlin
 data class MyState(val listing: Async<Listing> = Uninitialized) : MvRxState
 class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>() {
@@ -51,7 +37,19 @@ class MyFragment : MvRxFragment() {
 ```
 This simple example fires a network request, handles loading states, displays the results, and handles rotation and other configuration changes. The listing response could also be shared with other screens in a flow by replacing `fragmentViewModel` with `activityViewModel`.
 
-This example is what MvRx looks like at Airbnb and leverages [Epoxy](https://github.com/airbnb/epoxy) with its excellent [Kotlin integration](https://github.com/airbnb/epoxy/wiki/Epoxy-Controller#usage-with-kotlin) ([MvRx + Epoxy](https://github.com/airbnb/MvRx/wiki#mvrx--epoxy)).
+# Core Concepts (tl;dr version)
+
+## State
+MvRxState is an immutable Kotlin data class that contains the properties necessary to render your screen.
+
+## ViewModel<S>
+MvRxViewModels handle the business logic and anything other than just rendering views. ViewModels own state and their state can be observed.
+
+## View
+MvRxView is a `LifecycleOwner` that has an `invalidate()` function that gets called any time any of its ViewModels state changes.
+
+## Async<T>
+Async is a Kotlin sealed class with 4 types: `Uninitialized`, `Loading`, `Success`, and `Fail`. MvRx comes with an easy extension to map `Observable<T>` to an `Async<T>` property on your state to make executing network requests and other actions trivially easy with a single line of code.
 
 # Core Concepts
 
