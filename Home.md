@@ -236,7 +236,7 @@ class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>()
 }
 
 class MyFragment : MvRxFragment() {
-    private val viewModel by fragmentViewModel(MyViewModel::class)
+    private val viewModel: MyViewModel by fragmentViewModel()
 
     override fun invalidate() = withState(viewModel) { state ->
         loadingView.isVisible = state.listing is Loading
