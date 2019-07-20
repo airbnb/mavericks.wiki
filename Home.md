@@ -238,16 +238,9 @@ class MyViewModel(override val initialState: MyState) : MvRxViewModel<MyState>()
 class MyFragment : MvRxFragment() {
     private val viewModel by fragmentViewModel(MyViewModel::class)
 
-    override fun epoxyController() = simpleController(viewModel) { state ->
-        if (listing() == null) {
-            loaderRow()
-            return
-        }
-        
-        header {
-            title(listing.title)
-        }
-        // Put the rest of your epoxy models here...
+    override fun invalidate() = withState(viewModel) { state ->
+        loadingView.isVisible = state.listing is Loading
+        titleView.text = listing()?.title
     }
 }
 ```
