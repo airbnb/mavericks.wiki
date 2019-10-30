@@ -1,8 +1,6 @@
 # Steps Required
 ### Update Your Base Activity
-MvRx ships with a [BaseMvRxActivity](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxActivity.kt) that has the necessary setup code. It is recommended that you make your base activity just extend this. It adds very little overhead when not using MvRx and ensures that things will be set up correctly.
-
-If this is not practical for your app, you can copy implementation details from that class into your own base Activity.
+**This is no longer required as of MvRx 1.3.0**
 
 ### Update Your Base Fragment
 Similar to your Activity, MvRx ships with a [BaseMvRxFragment](https://github.com/airbnb/MvRx/blob/master/mvrx/src/main/kotlin/com/airbnb/mvrx/BaseMvRxFragment.kt) that has the necessary setup code. It is recommended that you make your base fragment just extend this. It adds very little overhead when not using MvRx and ensures that things will be set up correctly.
