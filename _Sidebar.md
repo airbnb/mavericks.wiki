@@ -6,6 +6,7 @@
     * [View](https://github.com/airbnb/MvRx/wiki/Home#view)
     * [Async](https://github.com/airbnb/MvRx/wiki/Home#asynct)
 * [Simple Example](https://github.com/airbnb/MvRx/wiki/Home#simple-example)
+* [Testing](https://github.com/airbnb/MvRx/wiki#testing)
 * [Threading](https://github.com/airbnb/MvRx/wiki/Home#threading-in-mvrx)
 * [MvRx for React Engineers](https://github.com/airbnb/MvRx/wiki/Home#mvrx-for-react-engineers)
 * [MvRx & Epoxy](https://github.com/airbnb/MvRx/wiki/Epoxy-&-MvRx)
