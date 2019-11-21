@@ -246,6 +246,29 @@ In this case:
     * `copy` is the copy function from [Kotlin data classes](https://kotlinlang.org/docs/reference/data-classes.html).
     * The block implicitly returns the result of the copy function which is the updated state.
 
+# Testing
+Every MvRx release ships with a `mvrx-testing` artifact as well. The artifact ships with a `MvRxTestRule` which will run all MvRx reducers synchronously. This enables you to call ViewModel actions that update state and make assertions on the state right after.
+A simple test that increments a counter would look like this:
+```kotlin
+class CounterViewModelTest {
+
+    @Test
+    fun testIncrementCount() {
+        val viewModel = CounterViewModel(CounterState())
+        viewModel.incrementCount()
+        withState(viewModel) { state ->
+            assertEquals(1, state.count)
+        }
+    }
+
+    companion object {
+        @JvmField
+        @ClassRule
+        val mvrxTestRule = MvRxTestRule()
+    }
+}
+```
+
 # Threading in MvRx
 One challenging aspect of Android is that everything happens on the main thread by default. Interacting with views must be there but many other things such as business logic are only there because it is too much work to do so otherwise. One of the core tenants of MvRx is that it is thread-safe. Everything non-view related in MvRx can and does run on background threads.
 MvRx abstracts away most of the challenges of multi-threading. However, it is important to be aware of this when using MvRx. Some of its implications are:
