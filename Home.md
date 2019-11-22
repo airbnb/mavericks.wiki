@@ -254,6 +254,7 @@ class CounterViewModelTest {
 
     @Test
     fun testIncrementCount() {
+        // Create your ViewModel in your test. The rule won't apply to a field-instantiated ViewModel.
         val viewModel = CounterViewModel(CounterState())
         viewModel.incrementCount()
         withState(viewModel) { state ->
