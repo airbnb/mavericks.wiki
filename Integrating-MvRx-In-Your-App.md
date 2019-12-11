@@ -8,7 +8,8 @@ Similar to your Activity, MvRx ships with a [BaseMvRxFragment](https://github.co
 If this is not practical for your app, you can copy implementation details from that class into your own base Fragment. The reason we don't ship it is because we recommend that apps have their own BaseFragment in which they can put shared code like logging or helper methods. We do, however, recommend that _that_ class extend `BaseMvRxFragment`
 
 ### Create Your Own Base ViewModel
-_This applies to all releases before 2.0.0_
+**This applies to all releases before 2.0.0**
+
 MvRx runs a number of [debug checks](https://github.com/airbnb/MvRx/wiki#debug-checks) to ensure that your usage of MvRx is correct. In order for that to run, you must create your own base ViewModel that passes in the correct value for `debugMode`.
 An example of this would look like [this](https://github.com/airbnb/MvRx/blob/master/sample/src/main/java/com/airbnb/mvrx/sample/core/MvRxViewModel.kt):
 ```kotlin
@@ -20,8 +21,7 @@ All this does is ensure that the debug checks are run at the right time and expo
 We can't ship a `MvRxViewModel` directly because you have to use the BuildConfig class from your own application.
 
 ### Configure Global MvRx Plugins
-_This applies to all releases after and including 2.0.0_
-
+_**For releases since 2.0.0**_
 
 You must configure the `MvRx` object with global settings for how ViewModels should be created. The main requirement is that you set a value for `MvRx.viewModelConfigFactory` - the `MvRxViewModelConfigFactory` specifies how ViewModels are created.
 
@@ -40,5 +40,5 @@ If you would like to take advantage of [MvRx's mocking system](https://github.co
 MvRxMocks.install(applicationContext)
 ```
 
-This can be done _instead_ of `MvRx.viewModelConfigFactory`, as this will set a mockable debug version of `MvRxViewModelConfigFactory` if you app was built as a debuggable build. If your app was not built debuggable (ie for production), then `MvRxMocks.install` will simply set up a non debug version of `MvRxViewModelConfigFactory` for you.
+This can be done _instead_ of `MvRx.viewModelConfigFactory`, as this will set a mockable debug version of `MvRxViewModelConfigFactory` if your app was built as a debuggable build. If your app was not built debuggable (ie for production), then `MvRxMocks.install` will simply set up a non debug version of `MvRxViewModelConfigFactory` for you.
 
