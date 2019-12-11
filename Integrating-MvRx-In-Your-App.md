@@ -22,6 +22,7 @@ We can't ship a `MvRxViewModel` directly because you have to use the BuildConfig
 ### Configure Global MvRx Plugins
 _This applies to all releases after and including 2.0.0_
 
+
 You must configure the `MvRx` object with global settings for how ViewModels should be created. The main requirement is that you set a value for `MvRx.viewModelConfigFactory` - the `MvRxViewModelConfigFactory` specifies how ViewModels are created.
 
 It is fine to use the default implementation of `MvRxViewModelConfigFactory`, but you must specify whether it should be created in debug mode or not. If debug mode is enabled MvRx runs a number of [debug checks](https://github.com/airbnb/MvRx/wiki#debug-checks) to ensure that your usage of MvRx is correct.
