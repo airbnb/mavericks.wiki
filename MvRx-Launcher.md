@@ -102,7 +102,9 @@ By default the launcher does not work in an app configured for jetpack navigatio
 
 ### Customization
 
-TODO
+If you have a specific activity that you would like fragments to launch into you can customize this by setting `MvRxLauncherMockActivity.activityToShowMock`.
+
+You can customize the content shown in the MvRxLauncher by subclassing `MvRxLauncherActivity` and opening your subclass instead. You can override the `buildCustomModels` function to specify additional RecyclerView rows to  show with the Epoxy library.
 
 ### Caveats
 
