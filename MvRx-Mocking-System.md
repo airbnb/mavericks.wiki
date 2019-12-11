@@ -166,8 +166,9 @@ state("Failed") {
 ### Mocking Args
 
 If your fragment takes arguments, then your mock function must define default arguments:
-
+```kotlin
 mockSingleViewModel(MyFragment::MyViewModel, defaultState, defaultArgs)
+```
 
 These arguments are provided to every mock variation, so that when the mocked fragment is created it is initialized with the arguments, and then has the mocked state overlaid via the view model.
 
@@ -187,6 +188,7 @@ This operates very similarly to mocks declared with the state function.
 
 If your fragment accesses arguments directly (instead of just using them to initialize it's MvRxState) - then you may want to test interactions between specific arguments and state. You can do that by passing arguments to a state mock function.
 
+```kotlin
 mockSingleViewModel(MyFragment::MyViewModel, defaultState, defaultArgs) {
 
     state(
@@ -196,6 +198,7 @@ mockSingleViewModel(MyFragment::MyViewModel, defaultState, defaultArgs) {
         setNull { ::listing { ::host { ::name } } }
     }
 }
+```
 
 If args are not provided to a state variation then the default args are used.
 
@@ -227,8 +230,7 @@ This is a hypothetical search screen example. We have two view models, one for t
 
 Then, in our state variation we can specify changes to the default state for each view model.
 
-
-
+```kotlin
 state(name = "no query") {  
    viewModel2 {
         setNull { ::currentQuery }
@@ -236,8 +238,7 @@ state(name = "no query") {
 
    // Default state for viewmodel1 is used since it isn't specified
 }
-
-
+```
 
 ### Combining multiple default states
 
