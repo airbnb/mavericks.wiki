@@ -257,6 +257,11 @@ In this example we can imagine a screen has very different configurations, A and
 There is [a utility](https://github.com/airbnb/MvRx/wiki/Mock-Printer) for automatically generating mock data for each view model, so that you don't have to do it manually. It is highly recommended to use this for creating your mocks!
 
 ## Using Mocks
+To allow mocks to work, make sure you have enabled them:
+```kotlin
+MvRxMocks.install(applicationContext)
+```
+
 Mocks are leveraged by testing systems, such as the [MvRxLauncher](https://github.com/airbnb/MvRx/wiki/MvRx-Launcher).
 
 They can also be used for unit testing, screenshot testing, and other sorts of integration testing.
