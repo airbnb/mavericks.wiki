@@ -21,7 +21,7 @@ override fun provideMocks() = mockSingleViewModel
   defaultState = myDefaultState, 
   defaultArgs = myDefaultArgs 
 ) {
-   // Other mocks are defined here
+   // Mock variants are defined here
 }
 ```
 
@@ -39,7 +39,7 @@ A default mock (named “Default state”) is created for you automatically base
 
 The mocks you manually define should be slight variations on the default mock.
 
-*Advantages of defining a complete default state are:*
+**Advantages of defining a complete default state are:**
 
 * Allows us to easily look up a screenshot of the canonical version of each fragment
 * Makes it simpler to define mocked variations based off the default
@@ -94,7 +94,7 @@ state.copy(reservation = state.reservation.copy(user = state.reservation.user.co
 ```
 
 
-As a simpler alternative you can use the set function, which is a DSL tool that exists only within this mocking context
+As a simpler alternative you can use the `set` function, which is a DSL tool that exists only within this mocking context
 ```kotlin
 val defaultState = MyState(
     reservation = Reservation(
@@ -120,25 +120,29 @@ Note that this _ONLY_ works for Kotlin data classes. Also, since our data is imm
 
 If you need to change multiple properties you can chain set calls:
 
+```kotlin
 state("Reservation canceled and void") {
    set { ::reservation { ::isCanceled } }.with { true }
      .set { ::reservation { ::isVoid } }.with { true }
 }
+```
 
 ### Helper functions for setting mock data
 
 There are a few variations on the `set` DSL to help with common cases.
 
 * `setNull` to set any property value to null
-* `setTrue` or setFalse to change a Boolean value
+* `setTrue` or `setFalse` to change a Boolean value
 * `setEmpty` to set a List property to an empty list
 * `setZero` to set a number property to zero
 
-*Setting a property inside an Async property*:  
+#### Setting a property inside an Async property
 Add the success block to represent an Async property in the Success state.
+```kotlin
 setTrue { ::listingDetails { success { ::isNewListing } } }
+```
 
-*Define a mock variation for the loading and failure states of an Async property:*
+#### Define a mock variation for the loading and failure states of an Async property
 This is useful for creating two mocks, for loading and failure, in a single short line
 ```kotlin
 stateForLoadingAndFailure { ::listingDetails }
