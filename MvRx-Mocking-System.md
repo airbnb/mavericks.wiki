@@ -254,8 +254,12 @@ override fun provideMocks() = combineMocks(
 In this example we can imagine a screen has very different configurations, A and B. We can have a separate function that defines each of those configurations. This allows us to conceptually group each set of mock states by configuration, and makes it easier to define variants for each configuration since each is based off of that default state for that configuration.
 
 ## Mock Printer for Generating Mocks
+There is [a utility](https://github.com/airbnb/MvRx/wiki/Mock-Printer) for automatically generating mock data for each view model, so that you don't have to do it manually. It is highly recommended to use this for creating your mocks!
 
 ## Using Mocks
+Mocks are leveraged by testing systems, such as the [MvRxLauncher](https://github.com/airbnb/MvRx/wiki/MvRx-Launcher).
 
-### Mock Launcher
+They can also be used for unit testing, screenshot testing, and other sorts of integration testing.
+
+If you would like to manually access the mocks that are defined for a Fragment you can use the functions called `getMockVariants`, providing the name of the view you would like mocked. There is also a reified version for simplicity - `getMockVariants<MyFragment>()`
 
