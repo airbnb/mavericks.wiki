@@ -354,7 +354,7 @@ At Airbnb, we use Fragments for our screens. MvRx eliminates most of the lifecyc
 ### Handle clicks and UI events
 UI event listeners should exist in your `Fragment`/`MvRxView`. If it triggers a navigation event, it can happen right there. If it should trigger a state change, it should call a function on the relevant ViewModel which will trigger a state change that the view will then observer and re-render with.
 
-### Proguard/Dexguard
+### Proguard/Dexguard/R8
 
 The MvRx lib itself has a consumer Proguard file that configures Proguard. As the lib uses Kotlin, Kotlin reflection and RxJava you might have to add rules to handle those to the Proguard rules of your app itself. (If you did not add them for other purposes already). 
 These are not part of the consumer Proguard file, as they are not part of the lib specific Proguard configuration.
@@ -389,4 +389,25 @@ This is what that part of the configuration looks like for our sample app:
    long producerIndex;
    long consumerIndex;
 }
+```
+
+#### Kotlin reflection with Proguard/Dexguard/R8
+
+The configuration provided for the lib assumes that your shrinker can correctly handle Kotlin `@Metadata` annotations (e.g. Dexguard 8.6++) if it cannot (e.g. Proguard and current versions of R8) you need to add these rules to the proguard configuration of your app:
+
+```
+# Members of the Kotlin data classes used as the state in MvRx are read via Kotlin reflection which cause trouble
+# with Proguard if they are not kept.
+# During reflection cache warming also the types are accessed via reflection. Need to keep them too.
+-keepclassmembers,includedescriptorclasses,allowobfuscation class ** implements com.airbnb.mvrx.MvRxState {
+   *;
+}
+
+# The MvRxState object and the names classes that implement the MvRxState interfrace need to be
+# kept as they are accessed via reflection.
+-keepnames class com.airbnb.mvrx.MvRxState
+-keepnames class * implements com.airbnb.mvrx.MvRxState
+
+# MvRxViewModelFactory is referenced via reflection using the Companion class name.
+-keepnames class * implements com.airbnb.mvrx.MvRxViewModelFactory
 ```
