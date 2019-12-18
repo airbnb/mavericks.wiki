@@ -1,4 +1,4 @@
-_Available from 2.0.0-alpha1 release_
+_Available from 2.0.0-alpha2 release_
 
 Add the `mvrx-launcher` artifact as a debug dependency in your app to be able to easily load mocks for each of your screens. See [this article](https://medium.com/airbnb-engineering/better-android-testing-at-airbnb-3f5b90b9c40a) for an overview of the launcher.
 
