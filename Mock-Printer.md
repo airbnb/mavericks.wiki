@@ -1,4 +1,4 @@
-_Available from 2.0.0-alpha1 release_
+_Available from 2.0.0-alpha2 release_
 
 The mock printer generates Kotlin code that represents the State values for each of your view models.
 
