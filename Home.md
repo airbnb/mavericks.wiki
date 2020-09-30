@@ -205,7 +205,7 @@ MvRx ships with three Kotlin delegates for creating and accessing a ViewModel:
 * `existingViewModel`: Fetch an existing ViewModel from the current `Activity` scope. This is useful for views in the middle of a flow that should never need to create their own ViewModel and depend on one being created by an earlier screen.
 
 ### Subscribing to State
-View the [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually-1) section for more info. This is normally done from `onViewCreated`
+View the [Advanced Concepts](https://github.com/airbnb/MvRx/wiki/Advanced-Concepts#subscribing-to-state-manually-1) section for more info. This should be done from `onCreate`, not onViewCreated. You might expect this to be in onViewCreated because you are updating views in your callback but MvRx handles the lifecycles and resubscriptions so they will only be invoked when there is a view.
 
 ## Async\<T\>
 MvRx makes dealing with async requests like fetching from a network, database, or anything that can be mapped to an observable incredibly easy. MvRx includes `Async<T>`. Async is a [sealed class](https://kotlinlang.org/docs/reference/sealed-classes.html) with four subclasses:
