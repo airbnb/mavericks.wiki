@@ -1,4 +1,5 @@
-# MvRx: Android on Autopilot
+# MvRx 1.x: Android on Autopilot
+_NOTE:_ The docs in this wiki are for the old 1.x version of MvRx. The documentation for Mavericks 2.x are at [airbnb.io/mavericks](https://airbnb.io/mavericks/#/).
 
 MvRx (pronounced mavericks) is the Android framework from Airbnb that we use for nearly all product development at Airbnb. MvRx provides a framework that makes Android screens, from the simplest to the most complex, easier to write than before. However, it is built on top of existing components such as Fragments and architecture components so it doesn't constrain you and is easy to incrementally adopt.
 
